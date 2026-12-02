@@ -8,7 +8,7 @@
 
 - Blender：`5.2.0` 或更高版本（模板用到了 Blender 5.2 的 Closure / Bundle / Menu 节点）。
 - Unity：使用 `HGRP/Lit` Shader 时支持完整参数映射；其他 Shader 会按通用属性尽力同步并给出警告。
-- Blender 中的目标对象：Mesh。选中同步可处理任意名称的 Mesh；场景批量只处理名称以 `_lod0` 结尾的 Mesh。
+- Blender 中的目标对象：Mesh。选中同步可处理任意名称的 Mesh，选中父级时会递归处理子级 Mesh。
 - 材质名：Blender 材质名需要与 Unity `.mat` 文件名一致（不区分大小写），例如 `M_Wood`、`M_Wood.001` 都会匹配 `M_Wood.mat`。
 - 贴图：独立的图片资源（`.png`、`.tga`、`.tif`、`.exr` 等）。FBX 内嵌贴图暂不支持。
 - Unity 工程使用文本序列化（`Project Settings > Editor > Asset Serialization` 为 `Force Text`）。二进制序列化的 `.mat` 无法解析。
@@ -16,7 +16,7 @@
 ## 安装
 
 1. 打开 Blender：`编辑 > 偏好设置 > 插件 > 从磁盘安装`。
-2. 选择 `unity_material_sync-1.0.3.zip`。
+2. 选择 `unity_material_sync-1.0.4.zip`。
 3. 勾选 `Unity 材质同步（本地 GUID）`。
 4. 如果安装过旧版 Flow 版插件，请先禁用或移除旧版，避免快捷键、面板和 Operator 冲突。
 5. 在 3D 视图按 `N`，打开侧边栏的 `Unity 材质` 标签页。
@@ -27,8 +27,9 @@
 2. 点击 `建立/刷新 GUID 索引`。默认按 Bridge 范围扫描：`Assets` 下的材质 / 贴图 / Shader，加 `Packages`、`Library/PackageCache` 中的 Shader。
 3. 确认 Blender 材质名与 Unity `.mat` 文件名一致（`M_Wood.001` 会按 `M_Wood` 查找）。
 4. 在场景中选中目标 Mesh，或选中包含多个 Mesh 的父级对象。
-5. 点击 `同步选中材质`。也可以点击 `同步场景 LOD0`，批量处理场景中所有名称以 `_lod0` 结尾的 Mesh。
+5. 点击 `同步选中材质`。
 6. 完成后会弹出结果，完整日志写入文本块 `Unity材质同步报告`。报告中的 `Blender 材质 -> Unity 材质` 段可以直接核对匹配结果。
+7. 最近一次同步和帮助入口收在 `更多` 子面板中，默认折叠，点击标题展开。
 
 ## 工作方式
 
@@ -83,7 +84,6 @@ Unity 为每个资源生成同名 `.meta` 文件，其中包含 32 位 GUID。�
 ## 命名与匹配规则
 
 - `同步选中材质` 可以处理任意名称的 Mesh；选中父级时会递归处理子级 Mesh。
-- `同步场景 LOD0` 只处理名称以 `_lod0` 结尾的 Mesh。
 - 名称以 `_shadowProxy` 结尾的 Mesh 会被隐藏并跳过。
 - Blender 自动生成的 `.001` 后缀只在匹配 Unity 材质时忽略，材质本身不会被改名。
 - 材质名必须与 Unity `.mat` 文件名一致；匹配不区分大小写，但不做空格 / 下划线互换。
@@ -192,6 +192,12 @@ unity_material_sync/
 
 ## 版本
 
+### 1.0.4
+
+- 删除 `同步场景 LOD0` 按钮、Operator 和场景批量同步脚本。
+- 面板只保留 `同步选中材质` 一个同步入口。
+- 最近一次同步、查看报告、复制报告、帮助和文档入口收进默认折叠的 `更多` 子面板。
+
 ### 1.0.3
 
 - **取消 Prefab 材质槽同步**，不再读取 Prefab / Renderer / 材质槽顺序。
@@ -200,7 +206,7 @@ unity_material_sync/
 - 同名材质优先使用上次同步路径；无记录时选择 `Assets` 下层级最浅的材质并警告。
 - 同步不再修改 Blender 材质名，材质槽引用保持不变。
 - 索引不再扫描 `.prefab`，只索引 `.mat`、Shader 和图片；旧索引缓存自动失效。
-- `同步选中材质` 不再要求 Mesh 名称以 `_lod数字` 结尾；`同步场景 LOD0` 仍只处理 `_lod0`。
+- `同步选中材质` 不再要求 Mesh 名称以 `_lod数字` 结尾。
 - 同步报告新增 `Blender 材质 -> Unity 材质` 对照段。
 
 ### 1.0.2

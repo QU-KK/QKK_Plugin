@@ -9,7 +9,6 @@ from .operators import (
     UMS_OT_copy_report,
     UMS_OT_rebuild_index,
     UMS_OT_show_report,
-    UMS_OT_sync_scene,
     UMS_OT_sync_selected,
 )
 from .preferences import current_scan_scope
@@ -60,12 +59,25 @@ class UMS_PT_main(bpy.types.Panel):
         col = sync_box.column(align=True)
         col.scale_y = 1.25
         col.operator(UMS_OT_sync_selected.bl_idname, icon="MATERIAL")
-        col.operator(UMS_OT_sync_scene.bl_idname, icon="SCENE_DATA")
         sync_box.label(
             text="按 Blender 材质名匹配 Unity .mat，再读取贴图",
             icon="INFO",
         )
-        sync_box.label(text="选中任意 Mesh；场景批量仅处理 _lod0")
+        sync_box.label(text="选中任意 Mesh 或包含 Mesh 的父级")
+
+
+class UMS_PT_more(bpy.types.Panel):
+    bl_label = "更多"
+    bl_idname = "UMS_PT_more"
+    bl_parent_id = "UMS_PT_main"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "Unity 材质"
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw(self, context):
+        layout = self.layout
+        settings = context.scene.ums_settings
 
         if settings.last_summary:
             result_box = layout.box()
@@ -106,7 +118,7 @@ def draw_header(self, context):
     )
 
 
-classes = (UMS_PT_main,)
+classes = (UMS_PT_main, UMS_PT_more)
 
 
 def register():

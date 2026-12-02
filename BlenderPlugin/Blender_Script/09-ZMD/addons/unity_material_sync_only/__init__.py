@@ -1,7 +1,7 @@
 bl_info = {
-    "name": "Unity 材质同步（本地 GUID）只同步材质",
+    "name": "Unity 材质同步（本地 GUID）",
     "author": "qkk666",
-    "version": (1, 0, 3),
+    "version": (1, 0, 4),
     "blender": (5, 2, 0),
     "location": "3D View > Sidebar > Unity 材质",
     "description": "读取本地 Unity 工程索引，按 Blender 材质名匹配 .mat 并同步到 Blender",

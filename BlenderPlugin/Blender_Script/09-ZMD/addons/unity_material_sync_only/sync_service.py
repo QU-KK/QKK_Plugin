@@ -11,7 +11,6 @@ from datetime import datetime
 from . import assets, material_data, material_sync, template_material, uv_utils
 
 
-LOD0_NAME_RE = re.compile(r"_lod0(?:_\d+)*(?:\.\d+)?$", re.IGNORECASE)
 NON_COLOR_SLOTS = {"nro", "mask", "macro_normal", "detail"}
 REPORT_TEXT_NAME = "Unity材质同步报告"
 
@@ -162,29 +161,6 @@ def build_selected_plans(context) -> list[ObjectPlan]:
     if not plans:
         raise SyncError(
             "选中对象及其子层级没有可同步的 Mesh。请先给 Mesh 分配材质。"
-        )
-    return plans
-
-
-def build_scene_plans(context) -> list[ObjectPlan]:
-    scene = getattr(context, "scene", None)
-    if scene is None:
-        raise SyncError("当前没有可用场景")
-    plans: list[ObjectPlan] = []
-    for obj in scene.objects:
-        if getattr(obj, "type", None) != "MESH":
-            continue
-        if is_shadow_proxy(obj):
-            continue
-        if not LOD0_NAME_RE.search(clean_object_name(obj.name)):
-            continue
-        if not is_syncable_mesh(obj):
-            continue
-        plans.append(build_object_plan(obj))
-    if not plans:
-        raise SyncError(
-            "场景中没有可同步的 LOD0 Mesh。\n"
-            "对象名称需以 _lod0 结尾，并且已经赋了材质。"
         )
     return plans
 

@@ -307,7 +307,6 @@ class UMS_OT_rebuild_index(bpy.types.Operator):
 
 class _SyncOperatorBase(bpy.types.Operator):
     bl_options = {"REGISTER", "UNDO"}
-    scene_scope = False
 
     _session = None
     _timer = None
@@ -317,14 +316,12 @@ class _SyncOperatorBase(bpy.types.Operator):
         if not _settings(context).project_root:
             cls.poll_message_set("请先指定 Unity 工程路径")
             return False
-        if not cls.scene_scope and context.object is None:
+        if context.object is None:
             cls.poll_message_set("请先选择一个 Mesh 或包含 Mesh 的父级对象")
             return False
         return True
 
     def build_plans(self, context):
-        if self.scene_scope:
-            return sync_service.build_scene_plans(context)
         return sync_service.build_selected_plans(context)
 
     def invoke(self, context, event):
@@ -336,7 +333,7 @@ class _SyncOperatorBase(bpy.types.Operator):
             _popup(context, "Unity 材质同步失败", [str(exc)], icon="ERROR")
             return {"CANCELLED"}
 
-        report = SyncReport(scope="场景 LOD0" if self.scene_scope else "选中对象")
+        report = SyncReport(scope="选中对象")
         session = SyncSession(context, unity_project, plans, report)
         self._session = session
         window_manager = context.window_manager
@@ -355,7 +352,7 @@ class _SyncOperatorBase(bpy.types.Operator):
         try:
             unity_project = _ensure_project(context)
             plans = self.build_plans(context)
-            report = SyncReport(scope="场景 LOD0" if self.scene_scope else "选中对象")
+            report = SyncReport(scope="选中对象")
             session = SyncSession(context, unity_project, plans, report)
             session.run_all()
         except Exception as exc:
@@ -432,14 +429,6 @@ class UMS_OT_sync_selected(_SyncOperatorBase):
     bl_idname = "ums.sync_selected"
     bl_label = "同步选中材质"
     bl_description = "按 Blender 材质名匹配 Unity .mat，同步材质参数与贴图"
-    scene_scope = False
-
-
-class UMS_OT_sync_scene(_SyncOperatorBase):
-    bl_idname = "ums.sync_scene"
-    bl_label = "同步场景 LOD0"
-    bl_description = "同步当前场景中所有名称以 _lod0 结尾的 Mesh"
-    scene_scope = True
 
 
 class UMS_OT_show_report(bpy.types.Operator):
@@ -479,7 +468,6 @@ class UMS_OT_copy_report(bpy.types.Operator):
 classes = (
     UMS_OT_rebuild_index,
     UMS_OT_sync_selected,
-    UMS_OT_sync_scene,
     UMS_OT_show_report,
     UMS_OT_copy_report,
 )

@@ -59,7 +59,7 @@ class UMS_AddonPreferences(AddonPreferences):
             text="打开使用文档",
             icon="HELP",
         )
-        layout.label(text="版本 1.0.3 · Blender 5.2+ · 不依赖 Flow")
+        layout.label(text="版本 1.0.4 · Blender 5.2+ · 不依赖 Flow")
 
 
 def current_scan_scope(context) -> str:

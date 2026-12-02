@@ -57,6 +57,7 @@
 <a class="toc-level-2" href="#目录结构">目录结构</a>
 <a class="toc-level-2" href="#说明">说明</a>
 <a class="toc-level-2" href="#版本">版本</a>
+<a class="toc-level-3" href="#104">1.0.4</a>
 <a class="toc-level-3" href="#103">1.0.3</a>
 <a class="toc-level-3" href="#102">1.0.2</a>
 <a class="toc-level-3" href="#101">1.0.1</a>
@@ -70,14 +71,14 @@
 <ul>
 <li>Blender：<code>5.2.0</code> 或更高版本（模板用到了 Blender 5.2 的 Closure / Bundle / Menu 节点）。</li>
 <li>Unity：使用 <code>HGRP/Lit</code> Shader 时支持完整参数映射；其他 Shader 会按通用属性尽力同步并给出警告。</li>
-<li>Blender 中的目标对象：Mesh。选中同步可处理任意名称的 Mesh；场景批量只处理名称以 <code>_lod0</code> 结尾的 Mesh。</li>
+<li>Blender 中的目标对象：Mesh。选中同步可处理任意名称的 Mesh，选中父级时会递归处理子级 Mesh。</li>
 <li>材质名：Blender 材质名需要与 Unity <code>.mat</code> 文件名一致（不区分大小写），例如 <code>M_Wood</code>、<code>M_Wood.001</code> 都会匹配 <code>M_Wood.mat</code>。</li>
 <li>贴图：独立的图片资源（<code>.png</code>、<code>.tga</code>、<code>.tif</code>、<code>.exr</code> 等）。FBX 内嵌贴图暂不支持。</li>
 <li>Unity 工程使用文本序列化（<code>Project Settings &gt; Editor &gt; Asset Serialization</code> 为 <code>Force Text</code>）。二进制序列化的 <code>.mat</code> 无法解析。</li>
 </ul>
 <h2 id="安装">安装</h2>
 <p>1. 打开 Blender：<code>编辑 &gt; 偏好设置 &gt; 插件 &gt; 从磁盘安装</code>。</p>
-<p>2. 选择 <code>unity_material_sync-1.0.3.zip</code>。</p>
+<p>2. 选择 <code>unity_material_sync-1.0.4.zip</code>。</p>
 <p>3. 勾选 <code>Unity 材质同步（本地 GUID）</code>。</p>
 <p>4. 如果安装过旧版 Flow 版插件，请先禁用或移除旧版，避免快捷键、面板和 Operator 冲突。</p>
 <p>5. 在 3D 视图按 <code>N</code>，打开侧边栏的 <code>Unity 材质</code> 标签页。</p>
@@ -86,8 +87,9 @@
 <p>2. 点击 <code>建立/刷新 GUID 索引</code>。默认按 Bridge 范围扫描：<code>Assets</code> 下的材质 / 贴图 / Shader，加 <code>Packages</code>、<code>Library/PackageCache</code> 中的 Shader。</p>
 <p>3. 确认 Blender 材质名与 Unity <code>.mat</code> 文件名一致（<code>M_Wood.001</code> 会按 <code>M_Wood</code> 查找）。</p>
 <p>4. 在场景中选中目标 Mesh，或选中包含多个 Mesh 的父级对象。</p>
-<p>5. 点击 <code>同步选中材质</code>。也可以点击 <code>同步场景 LOD0</code>，批量处理场景中所有名称以 <code>_lod0</code> 结尾的 Mesh。</p>
+<p>5. 点击 <code>同步选中材质</code>。</p>
 <p>6. 完成后会弹出结果，完整日志写入文本块 <code>Unity材质同步报告</code>。报告中的 <code>Blender 材质 -&gt; Unity 材质</code> 段可以直接核对匹配结果。</p>
+<p>7. 最近一次同步和帮助入口收在 <code>更多</code> 子面板中，默认折叠，点击标题展开。</p>
 <h2 id="工作方式">工作方式</h2>
 <h3 id="1-guid-索引">1. GUID 索引</h3>
 <p>Unity 为每个资源生成同名 <code>.meta</code> 文件，其中包含 32 位 GUID。插件按“扫描范围”建立 <code>GUID -&gt; 资源相对路径</code> 索引，同时生成 <code>.mat</code> 文件名索引。整个过程只读，不修改 Unity 工程。</p>
@@ -133,7 +135,6 @@
 <h2 id="命名与匹配规则">命名与匹配规则</h2>
 <ul>
 <li><code>同步选中材质</code> 可以处理任意名称的 Mesh；选中父级时会递归处理子级 Mesh。</li>
-<li><code>同步场景 LOD0</code> 只处理名称以 <code>_lod0</code> 结尾的 Mesh。</li>
 <li>名称以 <code>_shadowProxy</code> 结尾的 Mesh 会被隐藏并跳过。</li>
 <li>Blender 自动生成的 <code>.001</code> 后缀只在匹配 Unity 材质时忽略，材质本身不会被改名。</li>
 <li>材质名必须与 Unity <code>.mat</code> 文件名一致；匹配不区分大小写，但不做空格 / 下划线互换。</li>
@@ -219,6 +220,12 @@
 <li>适配 Blender 5.2.0 及以上版本；旧版 Blender 不支持模板中的 Closure / Bundle 节点。</li>
 </ul>
 <h2 id="版本">版本</h2>
+<h3 id="104">1.0.4</h3>
+<ul>
+<li>删除 <code>同步场景 LOD0</code> 按钮、Operator 和场景批量同步脚本。</li>
+<li>面板只保留 <code>同步选中材质</code> 一个同步入口。</li>
+<li>最近一次同步、查看报告、复制报告、帮助和文档入口收进默认折叠的 <code>更多</code> 子面板。</li>
+</ul>
 <h3 id="103">1.0.3</h3>
 <ul>
 <li><strong>取消 Prefab 材质槽同步</strong>，不再读取 Prefab / Renderer / 材质槽顺序。</li>
@@ -227,7 +234,7 @@
 <li>同名材质优先使用上次同步路径；无记录时选择 <code>Assets</code> 下层级最浅的材质并警告。</li>
 <li>同步不再修改 Blender 材质名，材质槽引用保持不变。</li>
 <li>索引不再扫描 <code>.prefab</code>，只索引 <code>.mat</code>、Shader 和图片；旧索引缓存自动失效。</li>
-<li><code>同步选中材质</code> 不再要求 Mesh 名称以 <code>_lod数字</code> 结尾；<code>同步场景 LOD0</code> 仍只处理 <code>_lod0</code>。</li>
+<li><code>同步选中材质</code> 不再要求 Mesh 名称以 <code>_lod数字</code> 结尾。</li>
 <li>同步报告新增 <code>Blender 材质 -&gt; Unity 材质</code> 对照段。</li>
 </ul>
 <h3 id="102">1.0.2</h3>
