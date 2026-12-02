@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unity 材质同步文档</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #0f172a; color: #dbeafe; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; line-height: 1.65; }
+    .page { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; max-width: 1280px; margin: 0 auto; padding: 32px 32px 56px; }
+    .toc { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; padding: 18px; border: 1px solid #334155; border-radius: 12px; background: #111827; }
+    .toc-title { margin: 0 0 12px; color: #93c5fd; font-size: 15px; font-weight: 700; }
+    .toc a { display: block; color: #cbd5e1; text-decoration: none; padding: 4px 0; font-size: 13px; }
+    .toc a:hover { color: #60a5fa; }
+    .toc-level-1 { font-weight: 700; }
+    .toc-level-2 { padding-left: 12px !important; }
+    .toc-level-3, .toc-level-4, .toc-level-5, .toc-level-6 { padding-left: 24px !important; }
+    main { min-width: 0; padding: 28px 34px; border: 1px solid #334155; border-radius: 14px; background: #111827; }
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { color: #f8fafc; border-bottom: 1px solid #334155; padding-bottom: 12px; }
+    h2 { margin-top: 32px; color: #bfdbfe; border-bottom: 1px solid #1e293b; padding-bottom: 6px; }
+    h3 { color: #93c5fd; }
+    code { background: #1e293b; color: #fef3c7; padding: 2px 5px; border-radius: 4px; }
+    pre { background: #020617; color: #f8fafc; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+    pre code { background: transparent; padding: 0; }
+    img { max-width: 100%; border: 1px solid #334155; border-radius: 8px; }
+    blockquote { border-left: 4px solid #334155; margin-left: 0; padding-left: 16px; color: #cbd5e1; }
+    @media (max-width: 860px) { .page { display: block; padding: 20px; } .toc { position: static; margin-bottom: 20px; } main { padding: 22px; } }
+  </style>
+</head>
+<body>
+<div class="page">
+<nav class="toc">
+<p class="toc-title">目录</p>
+<a class="toc-level-1" href="#unity-材质同步本地-guid-版">Unity 材质同步（本地 GUID 版）</a>
+<a class="toc-level-2" href="#适用环境">适用环境</a>
+<a class="toc-level-2" href="#安装">安装</a>
+<a class="toc-level-2" href="#快速使用">快速使用</a>
+<a class="toc-level-2" href="#工作方式">工作方式</a>
+<a class="toc-level-3" href="#1-guid-索引">1. GUID 索引</a>
+<a class="toc-level-3" href="#2-从对象名找到-prefab">2. 从对象名找到 Prefab</a>
+<a class="toc-level-3" href="#3-从-prefab-找到材质">3. 从 Prefab 找到材质</a>
+<a class="toc-level-3" href="#4-从材质找到贴图">4. 从材质找到贴图</a>
+<a class="toc-level-3" href="#5-写入模板">5. 写入模板</a>
+<a class="toc-level-2" href="#命名与匹配规则">命名与匹配规则</a>
+<a class="toc-level-2" href="#支持的模板参数">支持的模板参数</a>
+<a class="toc-level-2" href="#已知限制">已知限制</a>
+<a class="toc-level-2" href="#常见问题">常见问题</a>
+<a class="toc-level-3" href="#提示尚未建立-guid-索引">提示“尚未建立 GUID 索引”</a>
+<a class="toc-level-3" href="#提示工程中找不到-prefab">提示“工程中找不到 Prefab”</a>
+<a class="toc-level-3" href="#提示资源采用-unity-二进制序列化">提示“资源采用 Unity 二进制序列化”</a>
+<a class="toc-level-3" href="#提示shader-不在模板的完整映射列表">提示“Shader 不在模板的完整映射列表”</a>
+<a class="toc-level-3" href="#提示贴图是模型内嵌资源">提示“贴图是模型内嵌资源”</a>
+<a class="toc-level-3" href="#提示材质槽数量不一致">提示“材质槽数量不一致”</a>
+<a class="toc-level-3" href="#模型-prefab-只有材质覆盖">模型 Prefab 只有材质覆盖</a>
+<a class="toc-level-3" href="#三通道-mask-的-legacy--g-with-normal">三通道 Mask 的 Legacy / G With Normal</a>
+<a class="toc-level-3" href="#索引很慢">索引很慢</a>
+<a class="toc-level-3" href="#同步后材质仍显示模板默认图">同步后材质仍显示模板默认图</a>
+<a class="toc-level-2" href="#目录结构">目录结构</a>
+<a class="toc-level-2" href="#说明">说明</a>
+<a class="toc-level-2" href="#版本">版本</a>
+<a class="toc-level-3" href="#103">1.0.3</a>
+<a class="toc-level-3" href="#102">1.0.2</a>
+<a class="toc-level-3" href="#101">1.0.1</a>
+<a class="toc-level-3" href="#100">1.0.0</a>
+</nav>
+<main>
+<h1 id="unity-材质同步本地-guid-版">Unity 材质同步（本地 GUID 版）</h1>
+<p>独立 Blender 插件。指定本地 Unity 工程路径后，插件直接读取工程中的 <code>.meta</code>、<code>.prefab</code>、<code>.mat</code> 文件，通过 GUID 找到 Prefab → 材质 → 贴图，再写入 <code>ZMD_Lit_Two.blend</code> 模板材质。</p>
+<p>不再依赖 FlowServer、NATS 或已打开的 Unity 客户端，也不需要安装任何 Python 第三方库。</p>
+<h2 id="适用环境">适用环境</h2>
+<ul>
+<li>Blender：<code>5.2.0</code> 或更高版本（模板用到了 Blender 5.2 的 Closure / Bundle / Menu 节点）。</li>
+<li>Unity：使用 <code>HGRP/Lit</code> Shader 时支持完整参数映射；其他 Shader 会按通用属性尽力同步并给出警告。</li>
+<li>Blender 中的目标对象：Mesh，名称以 <code>_lod数字</code> 结尾，例如 <code>S_build_map02_floor+1_006_02b_lod0</code>。</li>
+<li>贴图：独立的图片资源（<code>.png</code>、<code>.tga</code>、<code>.tif</code>、<code>.exr</code> 等）。FBX 内嵌贴图暂不支持。</li>
+<li>Unity 工程使用文本序列化（<code>Project Settings &gt; Editor &gt; Asset Serialization</code> 为 <code>Force Text</code>）。二进制序列化的 Prefab / <code>.mat</code> 无法解析。</li>
+</ul>
+<h2 id="安装">安装</h2>
+<p>1. 打开 Blender：<code>编辑 &gt; 偏好设置 &gt; 插件 &gt; 从磁盘安装</code>。</p>
+<p>2. 选择 <code>unity_material_sync-1.0.3.zip</code>。</p>
+<p>3. 勾选 <code>Unity 材质同步（本地 GUID）</code>。</p>
+<p>4. 如果安装过旧版 Flow 版插件，请先禁用或移除旧版，避免快捷键、面板和 Operator 冲突。</p>
+<p>5. 在 3D 视图按 <code>N</code>，打开侧边栏的 <code>Unity 材质</code> 标签页。</p>
+<h2 id="快速使用">快速使用</h2>
+<p>1. 在 <code>Unity 工程</code> 字段选择工程根目录（包含 <code>Assets</code>、<code>ProjectSettings</code> 的那一层）。也可以选择 <code>Assets</code> 目录，插件会自动回到工程根目录。</p>
+<p>2. 点击 <code>建立/刷新 GUID 索引</code>。默认按 Bridge 范围扫描：<code>Assets</code> 下的 Prefab / 材质 / 贴图 / Shader，加 <code>Packages</code>、<code>Library/PackageCache</code> 中的 Shader。</p>
+<p>3. 在场景中选中目标 Mesh，或选中包含多个 Mesh 的父级对象。</p>
+<p>4. 点击 <code>同步选中材质</code>。需要批量处理场景时，展开 <code>更多</code> 子面板，点击 <code>同步场景 LOD0</code>。</p>
+<p>5. 完成后会弹出结果，完整日志写入文本块 <code>Unity材质同步报告</code>。<code>更多</code> 子面板中的 <code>查看同步报告</code> / <code>复制报告</code> 可以打开或复制它。</p>
+<p>主面板会显示：</p>
+<ul>
+<li><code>构建数量</code>：当前索引的资源总数。</li>
+<li>构建时间。</li>
+<li><code>Prefab</code> / <code>材质</code> / <code>贴图</code> 数量。</li>
+<li>右侧刷新按钮：重新建立当前扫描范围的索引。</li>
+</ul>
+<h2 id="工作方式">工作方式</h2>
+<h3 id="1-guid-索引">1. GUID 索引</h3>
+<p>Unity 为每个资源生成同名 <code>.meta</code> 文件，其中包含 32 位 GUID。插件按“扫描范围”建立 <code>GUID -&gt; 资源相对路径</code> 索引，同时生成 Prefab / <code>.mat</code> 的文件名索引。整个过程只读，不修改 Unity 工程。</p>
+<p>默认范围为 **Assets + Shader 包（Bridge）**，与 <code>unity_material_bridge</code> 的扫描方式一致：</p>
+<ul>
+<li><code>Assets/</code>：递归索引 <code>.prefab</code>、<code>.mat</code>、<code>.shader</code> / <code>.shadergraph</code>、图片资源。</li>
+<li><code>Packages/</code>：只索引 <code>.shader</code> / <code>.shadergraph</code>。</li>
+<li><code>Library/PackageCache/</code>：只索引 <code>.shader</code> / <code>.shadergraph</code>，作为 Shader 的最后兜底。</li>
+<li>**Prefab、材质、贴图不会再从 <code>Packages</code> 或 <code>Library</code> 中读取。**</li>
+</ul>
+<p>如果希望 <code>Packages</code> 里的 Prefab / 材质 / 贴图也能被找到，可在插件偏好设置中把 <code>扫描范围</code> 改为 **Assets + Packages 全部**。</p>
+<p>索引缓存在 Blender 用户配置目录的 <code>unity_material_sync</code> 文件夹内，按工程和扫描范围分别缓存，不写入工程。新增、删除或移动资源，或者切换扫描范围后，需要点击一次 <code>建立/刷新 GUID 索引</code>。</p>
+<h3 id="2-从对象名找到-prefab">2. 从对象名找到 Prefab</h3>
+<ul>
+<li><code>S_xxx_lod0</code> → <code>P_xxx</code></li>
+<li><code>SK_xxx_lod0</code> → <code>P_xxx</code></li>
+<li>其他前缀：去掉 <code>_lod数字</code> 后保持不变。</li>
+<li>如果对象在 <code>P_</code> 开头的父级层级下，优先使用最近的 <code>P_</code> 父级名。</li>
+<li>会尝试 <code>+1</code> / <code>_1</code> 差异、<code>__数字_</code> 实例后缀等候选名。</li>
+<li>名称匹配不区分大小写。</li>
+</ul>
+<h3 id="3-从-prefab-找到材质">3. 从 Prefab 找到材质</h3>
+<p>解析 Prefab 中的 GameObject、Transform 和 Renderer：</p>
+<ul>
+<li>按 GameObject 名匹配 Blender 对象名；自动忽略 Blender 的 <code>.001</code> 副本后缀。</li>
+<li>读取 Renderer 的 <code>m_Materials</code> 材质 GUID 列表，按槽位顺序对应。</li>
+<li>支持嵌套 Prefab：递归读取 <code>m_SourcePrefab</code>，并应用 <code>m_Modifications</code> 中的材质 / 名称 / 启用状态覆盖。</li>
+<li>材质槽数量与 Blender 不一致时，会按材质名尝试一一匹配；仍无法匹配则报错并跳过该对象。</li>
+</ul>
+<h3 id="4-从材质找到贴图">4. 从材质找到贴图</h3>
+<p>解析 <code>.mat</code> 的 <code>m_SavedProperties</code>：</p>
+<ul>
+<li><code>m_TexEnvs</code>：贴图 GUID、Tiling、Offset、UV Set。</li>
+<li><code>m_Floats</code> / <code>m_Ints</code> / <code>m_Colors</code>：Shader 参数。</li>
+<li>支持材质变体 <code>m_Parent</code>，先继承父材质再应用子材质覆盖。</li>
+<li>贴图 GUID 再通过索引解析为本地文件路径。</li>
+</ul>
+<h3 id="5-写入模板">5. 写入模板</h3>
+<p>把 <code>ZMD_Lit_Two.blend</code> 的节点复制到对象原有材质中，保持材质数据块和材质槽引用不变，然后写入：</p>
+<ul>
+<li><code>Color</code>、<code>NRO</code>、<code>Mask</code>、<code>本体法线</code>、<code>细节贴图</code>、<code>自发光</code> 图片节点。</li>
+<li>Tiling、Offset、UV 通道、固有色、金属度、粗糙度、法线强度、细节、自发光、透贴等 Shader 参数。</li>
+<li>材质名同步为 Unity 材质名；重名时旧材质会让出名称。已经同步过、带 <code>ums_unity_guid</code> 标记的材质不会被再次改名，新材质会自动加数字后缀，避免影响其他对象。</li>
+</ul>
+<p>贴图颜色空间：</p>
+<ul>
+<li>固有色、自发光：<code>sRGB</code>。</li>
+<li>法线、Mask、本体法线、细节：<code>Non-Color</code>。</li>
+<li>如果 TextureImporter 标记为 Linear 或 NormalMap，也会使用 <code>Non-Color</code>。</li>
+</ul>
+<h2 id="命名与匹配规则">命名与匹配规则</h2>
+<ul>
+<li>目标 Mesh 必须以 <code>_lod数字</code> 结尾；<code>_lod0</code>、<code>_lod1</code> 等都可以。</li>
+<li>场景批量同步只处理 <code>_lod0</code>，避免同一个 Prefab 的多个 LOD 重复同步。</li>
+<li>名称以 <code>_shadowProxy</code> 结尾的 Mesh 会被隐藏并跳过。</li>
+<li>Blender 自动生成的 <code>.001</code> 后缀会在匹配 Prefab、Renderer 和材质名时忽略。</li>
+<li>材质按 Prefab 的槽位顺序优先；顺序无法对应时才按材质名匹配。</li>
+</ul>
+<h2 id="支持的模板参数">支持的模板参数</h2>
+<p>模板材质已内置以下模块，插件只写入模板中存在的接口：</p>
+<ul>
+<li>固有色：Tiling、Offset、UV、底色、底色覆盖贴图颜色、固有色变亮。</li>
+<li>NRO：Tiling、Offset、UV、法线强度、本体法线开关 / 强度 / AO 强度。</li>
+<li>PBR：Shader 模式、金属度、Specular、最小 / 最大粗糙度、AO 强度。</li>
+<li>自发光：通道、UV、单 / 四通道、不受固有色影响、HDR 颜色及分通道颜色。</li>
+<li>细节：混合模式、Tiling、Offset、UV、蒙版通道、法线强度、PBR 覆盖程度。</li>
+<li>三通道混合：Tiling、Offset、UV、R/G/B 颜色、缩放、偏移、粗糙度、金属度。</li>
+<li>透贴：通道、Clip Threshold。</li>
+</ul>
+<p>模板缺少某个接口时会保留模板默认值并记录警告，其余参数继续同步。</p>
+<h2 id="已知限制">已知限制</h2>
+<ul>
+<li><code>HGRP/Lit</code> 为完整映射；其他 Shader（含 ShaderGraph）只按通用属性尽力同步，可能缺少专用参数。</li>
+<li>默认扫描范围下，<code>Packages</code> / <code>Library/PackageCache</code> 中的 Prefab、材质、贴图不会被索引；只有 Shader 支持这些目录。需要时请切换扫描范围到“Assets + Packages 全部”。</li>
+<li>Blender 版本必须为 5.2.0 及以上。</li>
+<li>Unity 资源必须是文本序列化（Force Text）。</li>
+<li>贴图必须是独立图片资源；FBX 内嵌贴图、RenderTexture 等暂不支持。</li>
+<li>模型 Prefab（FBX 变体）只支持单个 Renderer 的材质覆盖推断；多个 Renderer 时无法确定对应关系。</li>
+<li>模板的 UV 下拉只有 <code>UV0</code> / <code>UV1</code>，使用 UV2 及以上的材质会收到警告并保留默认值。</li>
+<li>三通道 Mask 的 <code>Legacy</code> / <code>G With Normal</code> 分支未接入模板，只同步 <code>Off</code> 和 R/G/B 参数。</li>
+<li>只扫描 <code>Assets</code> 和 <code>Packages</code>；<code>Library/PackageCache</code> 中的 Shader 不会进入索引。</li>
+<li>嵌套 Prefab 的 <code>m_AddedGameObjects</code> / <code>m_RemovedComponents</code> 不会改变 Renderer 列表；复杂的 Prefab 增删对象场景建议在 Unity 中展开后再同步。</li>
+</ul>
+<h2 id="常见问题">常见问题</h2>
+<h3 id="提示尚未建立-guid-索引">提示“尚未建立 GUID 索引”</h3>
+<p>先点击 <code>建立/刷新 GUID 索引</code>。如果工程资源有增删，也需要刷新。</p>
+<h3 id="提示工程中找不到-prefab">提示“工程中找不到 Prefab”</h3>
+<p>检查：</p>
+<ul>
+<li>工程路径是否选到了包含 <code>Assets</code> 的根目录。</li>
+<li>Mesh 名是否以 <code>_lod数字</code> 结尾。</li>
+<li>Prefab 是否在 <code>Assets</code> 或 <code>Packages</code> 下。</li>
+<li>父级 <code>P_</code> 名称是否正确。</li>
+<li>如果 Prefab 在 <code>Library/PackageCache</code> 中（未复制到 <code>Packages</code>），当前索引不会包含它；请把 Shader / 材质放到工程 <code>Assets</code> 或 <code>Packages</code> 下。</li>
+</ul>
+<h3 id="提示资源采用-unity-二进制序列化">提示“资源采用 Unity 二进制序列化”</h3>
+<p>在 Unity 中打开 <code>Project Settings &gt; Editor &gt; Asset Serialization</code>，把 <code>Mode</code> 改为 <code>Force Text</code>，等待 Unity 重新序列化后再刷新索引。二进制资源无法用文本解析器读取。</p>
+<h3 id="提示shader-不在模板的完整映射列表">提示“Shader 不在模板的完整映射列表”</h3>
+<p><code>HGRP/Lit</code> 会使用完整参数映射。其他 Shader（例如 <code>Shader Graphs/...</code>、URP/Lit、Standard）会按 <code>_BaseMap</code>、<code>_BumpMap</code>、<code>_BaseColor</code>、<code>_Metallic</code> 等通用属性尽力同步，并记录一条警告。结果可能缺少专用参数或枚举；如果要求完全一致，请在 Unity 中改用 <code>HGRP/Lit</code> 材质。</p>
+<h3 id="提示贴图是模型内嵌资源">提示“贴图是模型内嵌资源”</h3>
+<p>Unity 的 <code>.mat</code> 可能引用 FBX 内部的贴图（GUID 指向 <code>.fbx</code>）。插件不会解析 FBX 内部资源。请在 Unity 中把贴图导出为独立图片，或让材质引用独立贴图。</p>
+<h3 id="提示材质槽数量不一致">提示“材质槽数量不一致”</h3>
+<p>Prefab 的 Renderer 槽位数量和 Blender 对象材质槽数量不同，且无法按材质名匹配。检查：</p>
+<ul>
+<li>Blender 导入 FBX 时是否合并 / 拆分了材质槽。</li>
+<li>Prefab 是否在 Unity 中改动过材质列表。</li>
+<li>对象是否选错了 Prefab 或 LOD。</li>
+</ul>
+<h3 id="模型-prefab-只有材质覆盖">模型 Prefab 只有材质覆盖</h3>
+<p>有些 <code>P_xxx.prefab</code> 是 FBX 的 Prefab 变体，Prefab 里只有 <code>PrefabInstance</code> 和材质覆盖，没有 Renderer 节点。插件会按覆盖目标分组推断：</p>
+<ul>
+<li>只有一个 Renderer 分组时，可以正常同步。</li>
+<li>多个 Renderer 分组时无法确定 Blender 对象对应哪一个，会报错并提示。此时请在 Unity 中把 Prefab 展开为普通 Prefab，或改用显式 Renderer 的 Prefab。</li>
+</ul>
+<h3 id="三通道-mask-的-legacy--g-with-normal">三通道 Mask 的 Legacy / G With Normal</h3>
+<p>当前模板的 <code>混合_三通道Mask贴图 - 仅PC</code> 只有 <code>不启用</code> 和 <code>Off</code> 两个分支。Unity 材质使用 <code>Legacy</code> 或 <code>G With Normal</code> 时，插件会保留模板默认值并记录警告。<code>Off</code> 模式和 R/G/B 参数可以正常同步。</p>
+<h3 id="索引很慢">索引很慢</h3>
+<p>第一次扫描需要遍历 Assets（Bridge 范围还会遍历 Packages / Library/PackageCache 中的 Shader），并读取相关类型的 <code>.meta</code>，大型工程可能需要几秒到几十秒。之后会读取缓存。缓存位于 Blender 用户配置目录，不会写入工程。</p>
+<h3 id="同步后材质仍显示模板默认图">同步后材质仍显示模板默认图</h3>
+<ul>
+<li>检查贴图文件是否能在本机访问。</li>
+<li>检查 <code>Color</code> / <code>NRO</code> / <code>Mask</code> 等节点是否被模板改动过。</li>
+<li>查看文本块 <code>Unity材质同步报告</code> 中的警告。</li>
+<li>重新执行一次同步；相同路径、相同颜色空间的贴图会复用，不会重复生成 <code>.001</code> 图片。</li>
+</ul>
+<h2 id="目录结构">目录结构</h2>
+<pre><code>unity_material_sync/
+  __init__.py
+  operators.py
+  panel.py
+  preferences.py
+  properties.py
+  project.py
+  assets.py
+  material_data.py
+  material_sync.py
+  template_material.py
+  sync_service.py
+  uv_utils.py
+  yaml_parser.py
+  documentation.py
+  ZMD_Lit_Two.blend
+  README.md
+  docs/index.html</code></pre>
+<h2 id="说明">说明</h2>
+<ul>
+<li>插件只读取 Unity 工程，不写入、不修改 Unity 资源。</li>
+<li>不访问网络，不启动外部进程。</li>
+<li>索引缓存可以在插件偏好设置中查看路径。</li>
+<li>适配 Blender 5.2.0 及以上版本；旧版 Blender 不支持模板中的 Closure / Bundle 节点。</li>
+</ul>
+<h2 id="版本">版本</h2>
+<h3 id="103">1.0.3</h3>
+<ul>
+<li>面板改为紧凑的“同步”布局：工程路径、构建数量、构建时间、Prefab / 材质 / 贴图统计、同步按钮。</li>
+<li>索引统计写入场景设置，重新载入或重建索引后自动刷新。</li>
+<li>场景同步、同步结果和文档入口收进默认折叠的“更多”子面板。</li>
+</ul>
+<h3 id="102">1.0.2</h3>
+<ul>
+<li>新增“扫描范围”设置，默认改为 Bridge 方式：Prefab / 材质 / 贴图只扫 <code>Assets</code>，Shader 额外扫 <code>Packages</code> 和 <code>Library/PackageCache</code>。</li>
+<li>保留“Assets + Packages 全部”模式，可切回原来的扫描范围。</li>
+<li>索引缓存按工程 + 扫描范围区分；切换范围后需重建索引。</li>
+<li>只索引相关资源类型（Prefab、材质、Shader、图片），减少 <code>.meta</code> 读取量。</li>
+</ul>
+<h3 id="101">1.0.1</h3>
+<ul>
+<li>修复 Unity 折行写入的内联映射（<code>{fileID: ..., guid: ...,</code> 换行 <code>type: 3}</code>）解析失败。</li>
+<li>兼容内联映射 / 序列末尾逗号。</li>
+<li>非 <code>HGRP/Lit</code> Shader 改为按通用属性尽力同步并警告。</li>
+</ul>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>从 Flow 查询版改为本地 GUID 解析版。</li>
+<li>新增 Unity 工程路径设置、GUID 索引与索引缓存。</li>
+<li>新增 Prefab / 嵌套 Prefab / 材质变体解析。</li>
+<li>新增按 GUID 解析贴图、Tiling / Offset / UV Set、TextureImporter 颜色空间。</li>
+<li>新增场景 LOD0 批量同步、同步报告与复制报告。</li>
+<li>保留原有模板材质、材质槽原地更新、UV 通道规范化逻辑。</li>
+</ul>
+</main>
+</div>
+</body>
+</html>

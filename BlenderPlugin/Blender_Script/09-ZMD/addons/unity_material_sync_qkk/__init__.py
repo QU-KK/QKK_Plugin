@@ -1,5 +1,5 @@
 bl_info = {
-    "name": "Unity 材质同步",
+    "name": "Unity 材质同步初始版",
     "author": "Cursor",
     "version": (0, 2, 19),
     "blender": (5, 2, 0),
