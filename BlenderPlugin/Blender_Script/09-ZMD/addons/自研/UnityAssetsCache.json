@@ -1,0 +1,34 @@
+{
+  "generatedAtUtc": "2026-12-02T18:48:01.868094+00:00",
+  "materials": [
+    {
+      "name": "M_bb",
+      "localPath": "C:\\Users\\qkk666\\666\\Assets\\Scenes\\M_bb.mat"
+    },
+    {
+      "name": "qkk",
+      "localPath": "C:\\Users\\qkk666\\666\\Assets\\Scenes\\qkk.mat"
+    },
+    {
+      "name": "S_aaaaa",
+      "localPath": "C:\\Users\\qkk666\\666\\Assets\\Scenes\\S_aaaaa.mat"
+    }
+  ],
+  "textures": [
+    {
+      "name": "T_Concrete_001_MROH",
+      "guid": "599e67eac30259d4183d12109c2d65a6",
+      "localPath": "C:\\Users\\qkk666\\666\\Assets\\Scenes\\T_Concrete_001_MROH.TGA"
+    },
+    {
+      "name": "T_Concrete_005_MROH",
+      "guid": "11a4f048007db61449d8e904f522a71f",
+      "localPath": "C:\\Users\\qkk666\\666\\Assets\\Scenes\\T_Concrete_005_MROH.TGA"
+    },
+    {
+      "name": "URP",
+      "guid": "727a75301c3d24613a3ebcec4a24c2c8",
+      "localPath": "C:\\Users\\qkk666\\666\\Assets\\TutorialInfo\\Icons\\URP.png"
+    }
+  ]
+}
