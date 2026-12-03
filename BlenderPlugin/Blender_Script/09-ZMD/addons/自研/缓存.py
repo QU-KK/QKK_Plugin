@@ -6,9 +6,11 @@ import json
 import re
 from pathlib import Path
 
-PROJECT_ROOT = Path(r"C:\Users\qkk666\666") #扫描路径
-ASSETS_DIR = PROJECT_ROOT / "Assets" #拼接
-OUTPUT_DIR = Path(r"C:\Users\qkk666\Desktop\新建文件夹 (2)") #输出路径
+print('----开始缓存----')
+
+PROJECT_ROOT = Path(r"G:\V2D4\qukuikui_DM42.Beyond_Beyond_v2d4_project\Assets\Beyond\Arts\Environment\SceneAssets") #扫描路径
+ASSETS_DIR = PROJECT_ROOT / "" #拼接
+OUTPUT_DIR = Path(r"D:\QKK_Plugin\BlenderPlugin\Blender_Script\09-ZMD\addons\自研") #输出路径
 OUTPUT_FILE = OUTPUT_DIR / "UnityAssetsCache.json" #缓存名称
 
 TEXTURE_EXTENSIONS = {
@@ -17,7 +19,7 @@ TEXTURE_EXTENSIONS = {
 }
 
 
-def material_name(path: Path) -> str:
+def material_name(path: Path) -> str: 
     """Read Unity's serialized material name, falling back to the filename."""
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
@@ -34,7 +36,7 @@ def material_name(path: Path) -> str:
     return name
 
 
-def texture_guid(path: Path):
+def texture_guid(path: Path):    
     """Read a texture's Unity GUID from its neighboring .meta file."""
     meta_path = Path(str(path) + ".meta")
     try:
@@ -51,20 +53,26 @@ def main() -> None:
         raise FileNotFoundError(f"Unity Assets directory not found: {ASSETS_DIR}")
 
     materials = []
+    mat = 0
     for path in sorted(
         (p for p in ASSETS_DIR.rglob("*") if p.is_file() and p.suffix.lower() == ".mat"),
         key=lambda p: str(p).casefold(),
     ):
+        mat += 1
+        print('材质'+ str(mat))
         materials.append({
             "name": material_name(path),
             "localPath": str(path.resolve()),
         })
 
     textures = []
+    tex = 0
     for path in sorted(
         (p for p in ASSETS_DIR.rglob("*") if p.is_file() and p.suffix.lower() in TEXTURE_EXTENSIONS),
         key=lambda p: str(p).casefold(),
     ):
+        tex += 1
+        print('贴图'+ str(tex))
         textures.append({
             "name": path.stem,
             "guid": texture_guid(path),
@@ -82,7 +90,7 @@ def main() -> None:
         json.dumps(cache, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Saved: {OUTPUT_FILE}")
+    #print(f"Saved: {OUTPUT_FILE}")
     print(f"Materials: {len(materials)}; Textures: {len(textures)}")
 
 
