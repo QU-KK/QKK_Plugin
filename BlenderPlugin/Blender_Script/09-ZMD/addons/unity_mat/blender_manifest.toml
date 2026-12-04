@@ -1,0 +1,12 @@
+schema_version = "1.0.0"
+id = "unity"
+version = "1.0.0"
+name = "unity独立材质同步"
+tagline = "unity独立材质同步"
+maintainer = "Your Name"
+type = "add-on"
+tags = ["3D View"]
+blender_version_min = "4.2.0"
+license = [
+"SPDX:GPL-2.0-or-later",
+]

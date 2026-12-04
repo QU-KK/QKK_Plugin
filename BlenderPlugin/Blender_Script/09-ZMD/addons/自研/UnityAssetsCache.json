@@ -1,5 +1,5 @@
 {
-  "generatedAtLocal": "2026.12.03 19:23",
+  "generatedAtLocal": "2026.12.04   14:02",
   "materials": [
     {
       "name": "M_mod_base01_tystair+1_001_01",
@@ -966,6 +966,10 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Base02\\Mod\\Mod_base02_corridor+1_010\\Materials\\M_mod_base02_wall+1_010_02.mat"
     },
     {
+      "name": "M_mod_base02_wall+1_010_021",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Base02\\Mod\\Mod_base02_corridor+1_010\\Materials\\M_mod_base02_wall+1_010_021.mat"
+    },
+    {
       "name": "M_mod_base02_corridor+1_013_02",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Base02\\Mod\\Mod_base02_corridor+1_013\\Materials\\M_mod_base02_corridor+1_013_02.mat"
     },
@@ -1604,6 +1608,14 @@
     {
       "name": "M_mod_base02_floor+1_014_05a",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Base02\\Mod\\Mod_base02_floor+1_014\\Materials\\M_mod_base02_floor+1_014_05a.mat"
+    },
+    {
+      "name": "M_mod_base02_floor+1_014_05b",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Base02\\Mod\\Mod_base02_floor+1_014\\Materials\\M_mod_base02_floor+1_014_05b.mat"
+    },
+    {
+      "name": "M_mod_base02_floor+1_014_05c",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Base02\\Mod\\Mod_base02_floor+1_014\\Materials\\M_mod_base02_floor+1_014_05c.mat"
     },
     {
       "name": "M_mod_base02_floor+1_014_06",
@@ -6358,6 +6370,10 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Com\\Textures\\Decals\\Materials\\M_rdecal_com_originium_gravel+1_002_01.mat"
     },
     {
+      "name": "M_rdecal_com_painted+1_001_01",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Com\\Textures\\Decals\\Materials\\M_rdecal_com_painted+1_001_01.mat"
+    },
+    {
       "name": "M_rdecal_com_sandbeach+1_001_01",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Com\\Textures\\Decals\\Materials\\M_rdecal_com_sandbeach+1_001_01.mat"
     },
@@ -9556,6 +9572,14 @@
     {
       "name": "M_prop_indie_conf001box+1_001_01",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Indie\\Prop\\Prop_indie_conf001box+1_001\\Materials\\M_prop_indie_conf001box+1_001_01.mat"
+    },
+    {
+      "name": "m_EditorClassIdentifier:",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Indie\\Prop\\Prop_indie_conf001box+1_001\\Materials\\M_prop_indie_conf001box+1_001_03a.mat"
+    },
+    {
+      "name": "M_prop_indie_conf001box+1_001_03b",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Indie\\Prop\\Prop_indie_conf001box+1_001\\Materials\\M_prop_indie_conf001box+1_001_03b.mat"
     },
     {
       "name": "M_prop_indie_curtain+1_002_01",
@@ -33506,6 +33530,10 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Build\\Build_r3_giantdome+1_001\\Materials\\M_build_r3_giantdome+1_001_01.mat"
     },
     {
+      "name": "M_build_r3_giantdome+1_001_01a",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Build\\Build_r3_giantdome+1_001\\Materials\\M_build_r3_giantdome+1_001_01a.mat"
+    },
+    {
       "name": "M_build_r3_hardstand+1_001_01",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Build\\Build_r3_hardstand+1_001\\Materials\\M_build_r3_hardstand+1_001_01.mat"
     },
@@ -34300,6 +34328,14 @@
     {
       "name": "M_bush_r3_penzaiqiu+1_001_01_imposter",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Foliage\\Bush\\Materials\\FoliageImposterLodV2\\M_bush_r3_penzaiqiu+1_001_01_imposter.mat"
+    },
+    {
+      "name": "M_bush_r3_sterculia+1_001_01_imposter",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Foliage\\Bush\\Materials\\FoliageImposterLodV2\\M_bush_r3_sterculia+1_001_01_imposter.mat"
+    },
+    {
+      "name": "M_bush_r3_sterculia+1_002_01_imposter",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Foliage\\Bush\\Materials\\FoliageImposterLodV2\\M_bush_r3_sterculia+1_002_01_imposter.mat"
     },
     {
       "name": "M_bush_r3_thornsflower_poi+1_001_01_imposter",
@@ -36458,6 +36494,10 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_base+1_002\\Materials\\M_mod_r3_base+1_002_01.mat"
     },
     {
+      "name": "M_mod_r3_base+1_002_01a",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_base+1_002\\Materials\\M_mod_r3_base+1_002_01a.mat"
+    },
+    {
       "name": "M_mod_r3_base+1_002_02",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_base+1_002\\Materials\\M_mod_r3_base+1_002_02.mat"
     },
@@ -36572,6 +36612,10 @@
     {
       "name": "M_mod_r3_base+1_011_02a",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_base+1_011\\Materials\\M_mod_r3_base+1_011_02a.mat"
+    },
+    {
+      "name": "M_mod_r3_base+1_011_03",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_base+1_011\\Materials\\M_mod_r3_base+1_011_03.mat"
     },
     {
       "name": "M_mod_r3_base+1_012_01",
@@ -38366,8 +38410,16 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_ruins+1_003\\Materials\\M_mod_r3_ruins+1_003_27.mat"
     },
     {
+      "name": "M_mod_r3_ruins+1_003_27a",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_ruins+1_003\\Materials\\M_mod_r3_ruins+1_003_27a.mat"
+    },
+    {
       "name": "M_mod_r3_ruins+1_003_28",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_ruins+1_003\\Materials\\M_mod_r3_ruins+1_003_28.mat"
+    },
+    {
+      "name": "M_mod_r3_ruins+1_003_28a",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_ruins+1_003\\Materials\\M_mod_r3_ruins+1_003_28a.mat"
     },
     {
       "name": "M_mod_r3_ruins+1_003_29a",
@@ -38378,12 +38430,28 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_ruins+1_003\\Materials\\M_mod_r3_ruins+1_003_29b.mat"
     },
     {
+      "name": "M_mod_r3_ruins+1_003_29c",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_ruins+1_003\\Materials\\M_mod_r3_ruins+1_003_29c.mat"
+    },
+    {
+      "name": "M_mod_r3_ruins+1_003_29d",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_ruins+1_003\\Materials\\M_mod_r3_ruins+1_003_29d.mat"
+    },
+    {
       "name": "M_mod_r3_ruins+1_003_31",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_ruins+1_003\\Materials\\M_mod_r3_ruins+1_003_31.mat"
     },
     {
+      "name": "M_mod_r3_ruins+1_003_31a",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_ruins+1_003\\Materials\\M_mod_r3_ruins+1_003_31a.mat"
+    },
+    {
       "name": "M_mod_r3_ruins+1_003_32",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_ruins+1_003\\Materials\\M_mod_r3_ruins+1_003_32.mat"
+    },
+    {
+      "name": "M_mod_r3_ruins+1_003_32a",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_ruins+1_003\\Materials\\M_mod_r3_ruins+1_003_32a.mat"
     },
     {
       "name": "M_mod_r3_ruins+1_003_39",
@@ -38998,6 +39066,10 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_wall+1_004\\Materials\\M_mod_r3_wall+1_004_01.mat"
     },
     {
+      "name": "M_mod_r3_wall+1_004_01a",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_wall+1_004\\Materials\\M_mod_r3_wall+1_004_01a.mat"
+    },
+    {
       "name": "M_mod_r3_wall+1_005_01",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_wall+1_005\\Materials\\M_mod_r3_wall+1_005_01.mat"
     },
@@ -39472,6 +39544,10 @@
     {
       "name": "M_prop_r3_fountain+1_001_01",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_fountain+1_001\\Materials\\M_prop_r3_fountain+1_001_01.mat"
+    },
+    {
+      "name": "M_prop_r3_hanger+1_010_01",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_hanger+1_010\\Materials\\M_prop_r3_hanger+1_010_01.mat"
     },
     {
       "name": "M_prop_r3_heavenfactory+1_001_01",
@@ -40062,6 +40138,10 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_roof+1_010\\Materials\\M_prop_r3_roof+1_010_01.mat"
     },
     {
+      "name": "M_prop_r3_roof+1_010_02",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_roof+1_010\\Materials\\M_prop_r3_roof+1_010_02.mat"
+    },
+    {
       "name": "M_prop_r3_sculpture+1_001_02",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_sculpture+1_001\\Materials\\M_prop_r3_sculpture+1_001_02.mat"
     },
@@ -40072,6 +40152,10 @@
     {
       "name": "M_prop_r3_seat+1_010_01",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_seat+1_010\\Materials\\M_prop_r3_seat+1_010_01.mat"
+    },
+    {
+      "name": "M_prop_r3_shelf+1_010_01",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_shelf+1_010\\Materials\\M_prop_r3_shelf+1_010_01.mat"
     },
     {
       "name": "M_prop_r3_shobject+1_001_01",
@@ -40516,6 +40600,14 @@
     {
       "name": "M_prop_r3_table+1_010_01",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_table+1_010\\Materials\\M_prop_r3_table+1_010_01.mat"
+    },
+    {
+      "name": "M_prop_r3_table+1_010_02",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_table+1_010\\Materials\\M_prop_r3_table+1_010_02.mat"
+    },
+    {
+      "name": "M_prop_r3_table+1_010_03",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_table+1_010\\Materials\\M_prop_r3_table+1_010_03.mat"
     },
     {
       "name": "M_prop_r3_tableware+1_001_01",
@@ -41286,12 +41378,20 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Rock\\Rock_r3_medium+1_001\\Materials\\M_rock_r3_medium+1_001_04a.mat"
     },
     {
+      "name": "M_rock_r3_medium+1_001_04b",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Rock\\Rock_r3_medium+1_001\\Materials\\M_rock_r3_medium+1_001_04b.mat"
+    },
+    {
       "name": "M_rock_r3_medium+1_001_05",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Rock\\Rock_r3_medium+1_001\\Materials\\M_rock_r3_medium+1_001_05.mat"
     },
     {
       "name": "M_rock_r3_medium+1_001_05a",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Rock\\Rock_r3_medium+1_001\\Materials\\M_rock_r3_medium+1_001_05a.mat"
+    },
+    {
+      "name": "M_rock_r3_medium+1_001_05b",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Rock\\Rock_r3_medium+1_001\\Materials\\M_rock_r3_medium+1_001_05b.mat"
     },
     {
       "name": "M_rock_r3_medium+1_001_06",
@@ -53161,6 +53261,16 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Com\\Textures\\Decals\\T_rdecal_com_originium_gravel+1_002_01_NRO.tga"
     },
     {
+      "name": "T_rdecal_com_painted+1_001_01_D",
+      "guid": "ffe893563038c3f4f972af4feacd76aa",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Com\\Textures\\Decals\\T_rdecal_com_painted+1_001_01_D.tga"
+    },
+    {
+      "name": "T_rdecal_com_painted+1_001_01_NRO",
+      "guid": "d293c1c2deb4f0141aadbd8a13497db7",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Com\\Textures\\Decals\\T_rdecal_com_painted+1_001_01_NRO.tga"
+    },
+    {
       "name": "T_rdecal_com_sandbeach+1_001_01_D",
       "guid": "368507ab470ddc149902426d6e899044",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Com\\Textures\\Decals\\T_rdecal_com_sandbeach+1_001_01_D.tga"
@@ -59129,6 +59239,31 @@
       "name": "T_prop_indie_conf001box+1_001_01_NRO",
       "guid": "29e339d7448b90a4895cf6f13d373f09",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Indie\\Prop\\Prop_indie_conf001box+1_001\\Textures\\T_prop_indie_conf001box+1_001_01_NRO.tga"
+    },
+    {
+      "name": "T_prop_indie_conf001box+1_001_03a_D",
+      "guid": "e7000f01a73a87d42aadb5d8c65bb2f1",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Indie\\Prop\\Prop_indie_conf001box+1_001\\Textures\\T_prop_indie_conf001box+1_001_03a_D.tga"
+    },
+    {
+      "name": "T_prop_indie_conf001box+1_001_03a_MRO",
+      "guid": "8faec8780bd41ca4597fa006fa8ff79d",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Indie\\Prop\\Prop_indie_conf001box+1_001\\Textures\\T_prop_indie_conf001box+1_001_03a_MRO.tga"
+    },
+    {
+      "name": "T_prop_indie_conf001box+1_001_03a_N",
+      "guid": "4e01d2cd07892ea42ad49f42f7e2dfc0",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Indie\\Prop\\Prop_indie_conf001box+1_001\\Textures\\T_prop_indie_conf001box+1_001_03a_N.tga"
+    },
+    {
+      "name": "T_prop_indie_conf001box+1_001_03b_D",
+      "guid": "debffb36415e99e40b0ac2d65c4e90b7",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Indie\\Prop\\Prop_indie_conf001box+1_001\\Textures\\T_prop_indie_conf001box+1_001_03b_D.tga"
+    },
+    {
+      "name": "T_prop_indie_conf001box+1_001_03b_NRO",
+      "guid": "4c70b9cced6509a4fabf298296ddd801",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\Indie\\Prop\\Prop_indie_conf001box+1_001\\Textures\\T_prop_indie_conf001box+1_001_03b_NRO.tga"
     },
     {
       "name": "T_prop_indie_curtain+1_002_01_D",
@@ -93761,6 +93896,26 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Foliage\\Bush\\Textures\\FoliageImposterLodV2\\T_bush_r3_penzaiqiu+1_001_01_imposter_NRO.tga"
     },
     {
+      "name": "T_bush_r3_sterculia+1_001_01_imposter_D",
+      "guid": "db8fba9393b5492468a3c551bc852612",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Foliage\\Bush\\Textures\\FoliageImposterLodV2\\T_bush_r3_sterculia+1_001_01_imposter_D.tga"
+    },
+    {
+      "name": "T_bush_r3_sterculia+1_001_01_imposter_NRO",
+      "guid": "afee0ec948df24041b3fcedc2a2d074c",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Foliage\\Bush\\Textures\\FoliageImposterLodV2\\T_bush_r3_sterculia+1_001_01_imposter_NRO.tga"
+    },
+    {
+      "name": "T_bush_r3_sterculia+1_002_01_imposter_D",
+      "guid": "f277aab5acd6690418b104e136583498",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Foliage\\Bush\\Textures\\FoliageImposterLodV2\\T_bush_r3_sterculia+1_002_01_imposter_D.tga"
+    },
+    {
+      "name": "T_bush_r3_sterculia+1_002_01_imposter_NRO",
+      "guid": "5804309d0b264c1479687570a6a1de82",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Foliage\\Bush\\Textures\\FoliageImposterLodV2\\T_bush_r3_sterculia+1_002_01_imposter_NRO.tga"
+    },
+    {
       "name": "T_bush_r3_thornsflower_poi+1_001_01_imposter_D",
       "guid": "8e845e0c97c0b8e49b9a36acbec9a08e",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Foliage\\Bush\\Textures\\FoliageImposterLodV2\\T_bush_r3_thornsflower_poi+1_001_01_imposter_D.tga"
@@ -97511,6 +97666,16 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_base+1_011\\Textures\\T_mod_r3_base+1_011_02_NRO.tga"
     },
     {
+      "name": "T_mod_r3_base+1_011_03_D",
+      "guid": "fed6b54d9b2228646ac8e34a658cbcda",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_base+1_011\\Textures\\T_mod_r3_base+1_011_03_D.tga"
+    },
+    {
+      "name": "T_mod_r3_base+1_011_03_NRO",
+      "guid": "d406fc67878129b4f8ee58b6e453a8c1",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_base+1_011\\Textures\\T_mod_r3_base+1_011_03_NRO.tga"
+    },
+    {
       "name": "T_mod_r3_base+1_012_01_D",
       "guid": "34d6d06811e87ce4b92fcd68075028bf",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_base+1_012\\Textures\\T_mod_r3_base+1_012_01_D.tga"
@@ -97939,6 +98104,256 @@
       "name": "T_mod_r3_columnbase+1_002_1_NRO",
       "guid": "acc34b2f464361f4d939c7fa37df98f9",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_columnbase+1_002\\Textures\\T_mod_r3_columnbase+1_002_1_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001archring+1_001_06a_D",
+      "guid": "a6abfbc4155f23b41902cd27f9befe51",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001arching+1_001\\Textures\\T_mod_r3_conf001archring+1_001_06a_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001archring+1_001_06a_NRO",
+      "guid": "0fd61bff45c3c2c4496e3b4ed95ed31c",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001arching+1_001\\Textures\\T_mod_r3_conf001archring+1_001_06a_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001archring+1_001_11a_D",
+      "guid": "045743e22933db2499fd82e6d04be27c",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001arching+1_001\\Textures\\T_mod_r3_conf001archring+1_001_11a_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001archring+1_001_11a_NRO",
+      "guid": "a236fc3caacd696459715c1f64cf334f",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001arching+1_001\\Textures\\T_mod_r3_conf001archring+1_001_11a_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001beamstrip+1_001_04_D",
+      "guid": "c0c6a0291d5a32d4ea67b05ee75f8ad5",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001beamstrip+1_001\\Textures\\T_mod_r3_conf001beamstrip+1_001_04_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001beamstrip+1_001_04_NRO",
+      "guid": "8fc851b38e8bf924180499937140f7f5",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001beamstrip+1_001\\Textures\\T_mod_r3_conf001beamstrip+1_001_04_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001floor+1_005_01_NRO",
+      "guid": "b2d180d068ad3c04984903a1a14a431c",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001floor+1_005\\Textures\\T_mod_r3_conf001floor+1_005_01_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001floor+1_005_03_NRO",
+      "guid": "27d978b69cba44e4aaf43cc431bdebf6",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001floor+1_005\\Textures\\T_mod_r3_conf001floor+1_005_03_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001outsidebeam+1_002_11_D",
+      "guid": "941ad1410b6bd924b91aa8b8d2ab8e3a",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001outsidebeam+1_002\\Textures\\T_mod_r3_conf001outsidebeam+1_002_11_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001outsidebeam+1_002_11_NRO",
+      "guid": "6380607a5028a7a4d8d1035f24cdbe0f",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001outsidebeam+1_002\\Textures\\T_mod_r3_conf001outsidebeam+1_002_11_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001beamstrip+1_001_01_D",
+      "guid": "145359f473bf7184f93657edc8168235",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001beamstrip+1_001_01_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001beamstrip+1_001_01_NRO",
+      "guid": "05bf64978a04e99478097d5c8f6f9132",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001beamstrip+1_001_01_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001beamstrip+1_001_03_D",
+      "guid": "4688f9dada477b44b9a866ec74a7a69b",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001beamstrip+1_001_03_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001beamstrip+1_001_03_NRO",
+      "guid": "cf38f7d51dabcf14db7304bae43f77df",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001beamstrip+1_001_03_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_001_04_D",
+      "guid": "a4f5da2570d48624eb35f647f773e545",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001pillar+1_001_04_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_001_04_NRO",
+      "guid": "5fdee9a520d83a746a00b8b04e68d681",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001pillar+1_001_04_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_013_02_D",
+      "guid": "ac829125ce3b5b840b1a3f3e71aaff01",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001pillar+1_013_02_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_013_02_NRO",
+      "guid": "fbf5d623a944dfa439a93a6872882f3c",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001pillar+1_013_02_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_014_01_D",
+      "guid": "1e1c740a78488e741a76e4294d459a0e",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001pillar+1_014_01_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_014_01_NRO",
+      "guid": "edc2e11aadc113b47a1c24ef55f5bbd6",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001pillar+1_014_01_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_014_04_D",
+      "guid": "03b551a2fd4630a4a90541076ba0514a",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001pillar+1_014_04_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_014_04_NRO",
+      "guid": "6a55a6ac766551e4ba44f6797fe944cf",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001pillar+1_014_04_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_021_01_D",
+      "guid": "b17aad3a9ea007b45a71a2e719f82b03",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001pillar+1_021_01_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_021_01_NRO",
+      "guid": "c937e530d6eec8e4ebac4b8e0c45bb91",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_mod_r3_conf001pillar+1_021_01_NRO.tga"
+    },
+    {
+      "name": "T_tile_com_conf001stonewall+1_001_02a_D",
+      "guid": "d59ae516366581041b1937c7036db9bf",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_tile_com_conf001stonewall+1_001_02a_D.tga"
+    },
+    {
+      "name": "T_tile_com_conf001stonewall+1_001_02a_NRO",
+      "guid": "86b79f0fdc56a944284fbeca51de9bfc",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001pillar+1_021\\Textures\\T_tile_com_conf001stonewall+1_001_02a_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001roof+1_006_01_NRO",
+      "guid": "e5d2dded6fc3f6440beec98797fe6398",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001roof+1_006\\Textures\\T_mod_r3_conf001roof+1_006_01_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001roof+1_006_03_NRO",
+      "guid": "d9f8e4853cbbf844dbc0f32795200bbf",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001roof+1_006\\Textures\\T_mod_r3_conf001roof+1_006_03_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001base+1_001_01c_D",
+      "guid": "944596ec70f04004ebf1e15814b3d0e5",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001side+1_005\\Textures\\T_mod_r3_conf001base+1_001_01c_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001base+1_001_01c_NRO",
+      "guid": "4ad6469dc38e8f34bbc04c1bd86745c8",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001side+1_005\\Textures\\T_mod_r3_conf001base+1_001_01c_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001base+1_008_01_D",
+      "guid": "7845243b28cb05c49a7d0ad2b7ab3d0f",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001side+1_005\\Textures\\T_mod_r3_conf001base+1_008_01_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001base+1_008_01_NRO",
+      "guid": "4e4bd4272780c324b8b607724501b5a3",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001side+1_005\\Textures\\T_mod_r3_conf001base+1_008_01_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_012_08_D",
+      "guid": "5b98f92194c3bbd408a166e1aff049ef",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001side+1_005\\Textures\\T_mod_r3_conf001pillar+1_012_08_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_012_08_NRO",
+      "guid": "afceab1cc328daa4c8e63c267744003c",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001side+1_005\\Textures\\T_mod_r3_conf001pillar+1_012_08_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001side+1_005_01_NRO",
+      "guid": "921d04528e6449b468fc3881ec40dd9f",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001side+1_005\\Textures\\T_mod_r3_conf001side+1_005_01_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001stair+1_006_01_D",
+      "guid": "b0ba01cf23ee264429aabb27a93230a0",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001stair+1_006\\Textures\\T_mod_r3_conf001stair+1_006_01_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001stair+1_006_01_NRO",
+      "guid": "8591f1e7b285e8b4698b36f54de69833",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001stair+1_006\\Textures\\T_mod_r3_conf001stair+1_006_01_NRO.tga"
+    },
+    {
+      "name": "T_marble_com_conf001damaged+1_002_02_D",
+      "guid": "5b435cbcfccf68a4bb894f4288f2d672",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_marble_com_conf001damaged+1_002_02_D.tga"
+    },
+    {
+      "name": "T_marble_com_conf001damaged+1_002_02_NRO",
+      "guid": "7b68ae36e8bbf3f43a3585a3c237bf14",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_marble_com_conf001damaged+1_002_02_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001floor+1_001_02_D",
+      "guid": "db24236278c74934393be403c88036a7",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_mod_r3_conf001floor+1_001_02_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001floor+1_001_02_NRO",
+      "guid": "7d7743ecfec41f841857acc388334eec",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_mod_r3_conf001floor+1_001_02_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_002_03_D",
+      "guid": "332f6724f7a9c0d48aac0eafc9b34dd6",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_mod_r3_conf001pillar+1_002_03_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_002_03_NRO",
+      "guid": "be16d1ebef27b1447b41b5ba2e34e292",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_mod_r3_conf001pillar+1_002_03_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001pillar+1_020_01_NRO",
+      "guid": "cabfc6ce134a7264484b27667480b289",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_mod_r3_conf001pillar+1_020_01_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001wall+1_002_01_NRO",
+      "guid": "d23dc0bec35df50499a0a14b8164771f",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_mod_r3_conf001wall+1_002_01_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001wall+1_002_02_D",
+      "guid": "429b10ed71b2d9740b194c5c5a075b52",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_mod_r3_conf001wall+1_002_02_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001wall+1_002_02_NRO",
+      "guid": "5340c5b8ee6f1b34b8941e8db8749ea3",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_mod_r3_conf001wall+1_002_02_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001wall+1_003_03_D",
+      "guid": "bfc9c0006a7b2f74a90aa39e8007ecb7",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_mod_r3_conf001wall+1_003_03_D.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001wall+1_003_03_NRO",
+      "guid": "2eb199dfb247404448412300ec8fb3c7",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_mod_r3_conf001wall+1_003_03_NRO.tga"
+    },
+    {
+      "name": "T_mod_r3_conf001wall+1_006_01_NRO",
+      "guid": "d8aa1958e41092b48b3ff747ddb7c34c",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Mod\\Mod_r3_conf001wall+1_002\\Textures\\T_mod_r3_conf001wall+1_006_01_NRO.tga"
     },
     {
       "name": "T_mod_r3_core+1_001_01a_D",
@@ -101501,6 +101916,11 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_food+1_001\\Textures\\T_prop_r3_food+1_001_03_D.tga"
     },
     {
+      "name": "T_prop_r3_hanger+1_010_01_D",
+      "guid": "43d3eb00374f68d40af0af917d632ce9",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_hanger+1_010\\Textures\\T_prop_r3_hanger+1_010_01_D.tga"
+    },
+    {
       "name": "T_prop_r3_heavenfactory+1_001_01_D",
       "guid": "2cd3581666533304c9669abfa885a7e1",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_heavenfactory+1_001\\Textures\\T_prop_r3_heavenfactory+1_001_01_D.tga"
@@ -102386,6 +102806,11 @@
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_roof+1_010\\Textures\\T_prop_r3_roof+1_010_01_NRO.tga"
     },
     {
+      "name": "T_prop_r3_roof+1_010_02_D",
+      "guid": "1d61f974b392eff49ad6e52e02f2f619",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_roof+1_010\\Textures\\T_prop_r3_roof+1_010_02_D.tga"
+    },
+    {
       "name": "T_prop_r3_sculpture+1_001_02_D",
       "guid": "0bc135baa23b69e418e32d3f99bc0c1b",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_sculpture+1_001\\Textures\\T_prop_r3_sculpture+1_001_02_D.tga"
@@ -102394,6 +102819,11 @@
       "name": "T_prop_r3_sculpture+1_001_02_NRO",
       "guid": "a1de721fed53e8d49b6bd239445ec2ae",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_sculpture+1_001\\Textures\\T_prop_r3_sculpture+1_001_02_NRO.tga"
+    },
+    {
+      "name": "T_prop_r3_shelf+1_010_01_D",
+      "guid": "2f9fe5418123d364f961243d7bd3975c",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_shelf+1_010\\Textures\\T_prop_r3_shelf+1_010_01_D.tga"
     },
     {
       "name": "T_prop_r3_shobject+1_001_01_D",
@@ -103199,6 +103629,16 @@
       "name": "T_prop_r3_table+1_010_01_NRO",
       "guid": "c74d1291c057f4748b26a58b2e0199ac",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_table+1_010\\Textures\\T_prop_r3_table+1_010_01_NRO.tga"
+    },
+    {
+      "name": "T_prop_r3_table+1_010_02_D",
+      "guid": "199e86fafb483984f9a35cdbb2726c66",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_table+1_010\\Textures\\T_prop_r3_table+1_010_02_D.tga"
+    },
+    {
+      "name": "T_prop_r3_table+1_010_03_D",
+      "guid": "d14450ce38efeb842a44a738a3d0debb",
+      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Prop\\Prop_r3_table+1_010\\Textures\\T_prop_r3_table+1_010_03_D.tga"
     },
     {
       "name": "T_prop_r3_tableware+1_001_01_D",
@@ -105429,11 +105869,6 @@
       "name": "T_rock_r3_sourcerocks_1_010_02d_rgb_M",
       "guid": "25cf838660eb6ab4a901bd0aed81c9ce",
       "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Rock\\Rock_r3_sourcerocks+1_010\\Textures\\T_rock_r3_sourcerocks_1_010_02d_rgb_M.tga"
-    },
-    {
-      "name": "T_rock_r3_sourcerocks+1_011_01_NRO",
-      "guid": "c3980ea7f434b4942b9b017d7186bf42",
-      "localPath": "G:\\V2D4\\qukuikui_DM42.Beyond_Beyond_v2d4_project\\Assets\\Beyond\\Arts\\Environment\\SceneAssets\\R3\\Rock\\Rock_r3_sourcerocks+1_011\\Textures\\T_rock_r3_sourcerocks+1_011_01_NRO.tga"
     },
     {
       "name": "T_rock_r3_sourcerocks+1_011_01_rgb_M",
