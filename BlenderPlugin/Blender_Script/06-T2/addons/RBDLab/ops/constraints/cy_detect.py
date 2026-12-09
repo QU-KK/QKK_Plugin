@@ -14,8 +14,18 @@ from mathutils import Vector, Matrix
 
 sys_platform = sys.platform
 
+CYTHON_DISTANCE_BACKEND = True
+
 if sys_platform == 'win32':
-    from ...cy_rbdlab import distances_win as distances
+    try:
+        from ...cy_rbdlab import distances_win as distances
+    except ImportError as exc:
+        from ...cy_rbdlab import distances_fallback as distances
+        CYTHON_DISTANCE_BACKEND = False
+        print(
+            "RBDLab: distances_win.pyd is not compatible with this Blender "
+            f"Python ({exc}); using the pure-Python distance fallback."
+        )
 
 elif sys_platform == 'linux':
     from ...cy_rbdlab import distances_lnx as distances

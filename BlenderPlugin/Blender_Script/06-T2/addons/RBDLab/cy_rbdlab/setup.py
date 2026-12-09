@@ -9,8 +9,8 @@ if os_name == "WindowsPE":
     #only needed under windows
     import setuptools
 
-from distutils.core import setup
-from distutils.extension import Extension
+from setuptools import setup
+from setuptools.extension import Extension
 from Cython.Distutils import build_ext
 import Cython.Compiler.Options 
 
@@ -19,10 +19,10 @@ Cython.Compiler.Options.annotate = True
 
 sys_platform = sys.platform
 
-if sys.version_info.major == 3 and sys.version_info.minor == 11 and bit_depth == '64bit':
+if sys.version_info.major == 3 and sys.version_info.minor >= 11 and bit_depth == '64bit':
     module_name = 'distances'
 else:
-    raise BaseException('Unsupported python version')
+    raise BaseException('Unsupported Python version; 64-bit CPython 3.11+ is required')
 
 if sys_platform == 'win32':
     module_name += '_win'
