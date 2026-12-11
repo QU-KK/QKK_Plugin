@@ -12,8 +12,8 @@ linear_unit = cmds.currentUnit(query=True, linear=True)#获取当前工作单位
 mel.eval('FBXImportConvertUnitString linear_unit;')  # 设置导入单位
 mel.eval('FBXImportMode -v "add";')  # 设置导入模式为添加
 mel.eval('FBXImportScaleFactor 1;')  # 设置比例因子
-mel.eval('FBXImportHardEdges -v false;')  # 开启硬边导入（保留 FBX 中的软硬边/平滑组信息）
-mel.eval('FBXImportUnlockNormals -v false;')  #解锁法线锁定
+mel.eval('FBXImportHardEdges -v false;')  # 开启硬边导入（保留 FBX 中的软硬边/平滑组信息）#false
+mel.eval('FBXImportUnlockNormals -v true;')  #解锁法线锁定 #false
 mel.eval('FBXImportHardEdges -v false;')  # 逐顶点合并法线
 mel.eval('FBXImportCameras -v false;')  # 摄影机
 mel.eval('FBXImportLights -v false;')  # 灯光
@@ -91,3 +91,12 @@ for node in sorted(cmds.ls(long=True), key=lambda x: x.count('|'), reverse=True)
 
   
 print("已成功开启视图的带纹理显示。")
+
+
+
+
+# 开启软边显示
+if not cmds.ls(selection=True):
+    raise RuntimeError("请先选中模型")
+
+cmds.polyOptions(activeObjects=True, softEdge=True)
