@@ -37,9 +37,16 @@ import json
 addon_keymaps = {}
 _icons = None
 ui = {'sna_mat_list': [], 'sna_json_statistics': [], }
-class SNA_PT_unity_mat_sync_4291D(bpy.types.Panel):
+
+
+def sna_update_sna_unity_project_path_8C9F0(self, context):
+    sna_updated_prop = self.sna_unity_project_path
+    bpy.ops.wm.save_userpref()
+
+
+class SNA_PT_unity_mat_sync_EA1A4(bpy.types.Panel):
     bl_label = '材质同步'
-    bl_idname = 'SNA_PT_unity_mat_sync_4291D'
+    bl_idname = 'SNA_PT_unity_mat_sync_EA1A4'
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
     bl_context = ''
@@ -56,7 +63,7 @@ class SNA_PT_unity_mat_sync_4291D(bpy.types.Panel):
 
     def draw(self, context):
         layout = self.layout
-        layout.prop(bpy.context.scene, 'sna_unity_project_path', text='', icon_value=0, emboss=True)
+        layout.prop(bpy.context.preferences.addons[__package__].preferences, 'sna_unity_project_path', text='', icon_value=0, emboss=True)
         box_322A5 = layout.box()
         box_322A5.alert = False
         box_322A5.enabled = True
@@ -92,8 +99,24 @@ class SNA_PT_unity_mat_sync_4291D(bpy.types.Panel):
             row_1D809.label(text=str(ui['sna_json_statistics'][0]), icon_value=0)
             row_1D809.label(text=str(ui['sna_json_statistics'][1]), icon_value=643)
             row_1D809.label(text=str(ui['sna_json_statistics'][2]), icon_value=738)
-        layout_function = layout
-        sna_func_64AD7(layout_function, )
+        row_3CA63 = layout.row(heading='', align=False)
+        row_3CA63.alert = False
+        row_3CA63.enabled = True
+        row_3CA63.active = True
+        row_3CA63.use_property_split = False
+        row_3CA63.use_property_decorate = False
+        row_3CA63.scale_x = 1.0
+        row_3CA63.scale_y = 1.5
+        row_3CA63.alignment = 'Expand'.upper()
+        row_3CA63.operator_context = "INVOKE_DEFAULT" if True else "EXEC_DEFAULT"
+        row_3CA63.prop(bpy.context.scene, 'sna_mode_switch', text=bpy.context.scene.sna_mode_switch, icon_value=0, emboss=True, expand=True)
+        layout.separator(factor=1.0)
+        if (bpy.context.scene.sna_mode_switch == 'Prefab'):
+            layout_function = layout
+            sna_prefab_94E56(layout_function, )
+        else:
+            layout_function = layout
+            sna_func_64AD7(layout_function, )
 
 
 class SNA_OT_My_Generic_Operator_Ce102(bpy.types.Operator):
@@ -109,7 +132,7 @@ class SNA_OT_My_Generic_Operator_Ce102(bpy.types.Operator):
         return not False
 
     def execute(self, context):
-        unity_project_path = bpy.context.scene.sna_unity_project_path
+        unity_project_path = bpy.context.preferences.addons[__package__].preferences.sna_unity_project_path
         json_cache_path = bpy.path.abspath(os.path.join(os.path.dirname(__file__), 'assets', 'UnityAssetsCache.json'))
         import json
         from pathlib import Path
@@ -213,6 +236,129 @@ def depsgraph_update_post_handler_A2FBA(dummy):
         sna_json_statistics_execute_0A130()
 
 
+def sna_prefab_94E56(layout_function, ):
+    row_2EB51 = layout_function.row(heading='', align=False)
+    row_2EB51.alert = False
+    row_2EB51.enabled = True
+    row_2EB51.active = True
+    row_2EB51.use_property_split = False
+    row_2EB51.use_property_decorate = False
+    row_2EB51.scale_x = 1.0
+    row_2EB51.scale_y = 1.5
+    row_2EB51.alignment = 'Expand'.upper()
+    row_2EB51.operator_context = "INVOKE_DEFAULT" if True else "EXEC_DEFAULT"
+    op = row_2EB51.operator('sn.dummy_button_operator', text='Prefab统计', icon_value=0, emboss=True, depress=False)
+    row_56372 = layout_function.row(heading='', align=False)
+    row_56372.alert = False
+    row_56372.enabled = True
+    row_56372.active = True
+    row_56372.use_property_split = False
+    row_56372.use_property_decorate = False
+    row_56372.scale_x = 1.0
+    row_56372.scale_y = 1.0
+    row_56372.alignment = 'Expand'.upper()
+    row_56372.operator_context = "INVOKE_DEFAULT" if True else "EXEC_DEFAULT"
+    row_29504 = row_56372.row(heading='', align=False)
+    row_29504.alert = False
+    row_29504.enabled = True
+    row_29504.active = True
+    row_29504.use_property_split = False
+    row_29504.use_property_decorate = False
+    row_29504.scale_x = 1.0
+    row_29504.scale_y = 1.0
+    row_29504.alignment = 'Left'.upper()
+    row_29504.operator_context = "INVOKE_DEFAULT" if True else "EXEC_DEFAULT"
+    row_29504.label(text='Blender', icon_value=0)
+    op = row_56372.operator('sn.dummy_button_operator', text='全部同步', icon_value=0, emboss=True, depress=False)
+    row_1EA54 = row_56372.row(heading='', align=False)
+    row_1EA54.alert = False
+    row_1EA54.enabled = True
+    row_1EA54.active = True
+    row_1EA54.use_property_split = False
+    row_1EA54.use_property_decorate = False
+    row_1EA54.scale_x = 1.0
+    row_1EA54.scale_y = 1.0
+    row_1EA54.alignment = 'Right'.upper()
+    row_1EA54.operator_context = "INVOKE_DEFAULT" if True else "EXEC_DEFAULT"
+    row_1EA54.label(text='Unity', icon_value=0)
+    for i_F7C96 in range(len(bpy.context.view_layer.objects.selected)):
+        box_7395D = layout_function.box()
+        box_7395D.alert = False
+        box_7395D.enabled = True
+        box_7395D.active = True
+        box_7395D.use_property_split = False
+        box_7395D.use_property_decorate = False
+        box_7395D.alignment = 'Expand'.upper()
+        box_7395D.scale_x = 1.0
+        box_7395D.scale_y = 1.0
+        if not True: box_7395D.operator_context = "EXEC_DEFAULT"
+        col_1FE16 = box_7395D.column(heading='', align=False)
+        col_1FE16.alert = False
+        col_1FE16.enabled = True
+        col_1FE16.active = True
+        col_1FE16.use_property_split = False
+        col_1FE16.use_property_decorate = False
+        col_1FE16.scale_x = 1.0
+        col_1FE16.scale_y = 1.0
+        col_1FE16.alignment = 'Expand'.upper()
+        col_1FE16.operator_context = "INVOKE_DEFAULT" if True else "EXEC_DEFAULT"
+        col_1FE16.label(text=bpy.context.view_layer.objects.selected[i_F7C96].name, icon_value=294)
+        split_525F5 = col_1FE16.split(factor=0.5, align=True)
+        split_525F5.alert = False
+        split_525F5.enabled = True
+        split_525F5.active = True
+        split_525F5.use_property_split = False
+        split_525F5.use_property_decorate = False
+        split_525F5.scale_x = 1.0
+        split_525F5.scale_y = 1.0
+        split_525F5.alignment = 'Expand'.upper()
+        if not True: split_525F5.operator_context = "EXEC_DEFAULT"
+        box_959A9 = split_525F5.box()
+        box_959A9.alert = False
+        box_959A9.enabled = True
+        box_959A9.active = True
+        box_959A9.use_property_split = False
+        box_959A9.use_property_decorate = False
+        box_959A9.alignment = 'Expand'.upper()
+        box_959A9.scale_x = 1.0
+        box_959A9.scale_y = 1.0
+        if not True: box_959A9.operator_context = "EXEC_DEFAULT"
+        col_36822 = box_959A9.column(heading='', align=True)
+        col_36822.alert = False
+        col_36822.enabled = True
+        col_36822.active = True
+        col_36822.use_property_split = False
+        col_36822.use_property_decorate = False
+        col_36822.scale_x = 1.0
+        col_36822.scale_y = 1.0
+        col_36822.alignment = 'Expand'.upper()
+        col_36822.operator_context = "INVOKE_DEFAULT" if True else "EXEC_DEFAULT"
+        for i_995B0 in range(len(bpy.context.view_layer.objects.selected[i_F7C96].material_slots)):
+            col_36822.label(text=bpy.context.view_layer.objects.selected[i_F7C96].material_slots[i_995B0].name, icon_value=150)
+        box_9D3A6 = split_525F5.box()
+        box_9D3A6.alert = False
+        box_9D3A6.enabled = True
+        box_9D3A6.active = True
+        box_9D3A6.use_property_split = False
+        box_9D3A6.use_property_decorate = False
+        box_9D3A6.alignment = 'Expand'.upper()
+        box_9D3A6.scale_x = 1.0
+        box_9D3A6.scale_y = 1.0
+        if not True: box_9D3A6.operator_context = "EXEC_DEFAULT"
+        col_6CC7B = box_9D3A6.column(heading='', align=True)
+        col_6CC7B.alert = False
+        col_6CC7B.enabled = True
+        col_6CC7B.active = True
+        col_6CC7B.use_property_split = False
+        col_6CC7B.use_property_decorate = False
+        col_6CC7B.scale_x = 1.0
+        col_6CC7B.scale_y = 1.0
+        col_6CC7B.alignment = 'Expand'.upper()
+        col_6CC7B.operator_context = "INVOKE_DEFAULT" if True else "EXEC_DEFAULT"
+        for i_E3118 in range(len([['0', '代皇帝啊u好的'], ['1', 'juykyukyuky'], ['2', '68383737']])):
+            col_6CC7B.label(text=[['0', '代皇帝啊u好的'], ['1', 'juykyukyuky'], ['2', '68383737']][i_E3118][1], icon_value=150)
+
+
 class SNA_OT_My_Generic_Operator_9C92A(bpy.types.Operator):
     bl_idname = "sna.my_generic_operator_9c92a"
     bl_label = "材质统计"
@@ -285,7 +431,7 @@ class SNA_OT_My_Generic_Operator_1476F(bpy.types.Operator):
         # 追加
         #Dir_path = os.path.dirname(os.path.abspath(__file__))
         Dir_path = 'D:\\QKK_Plugin\\BlenderPlugin\\Blender_Script\\'
-        Blender_Path = Dir_path.split('Blender_Script')[0] + 'Blender_Shader\\ZMD_Lit_Two_v2.blend\\NodeTree\\'
+        Blender_Path = Dir_path.split('Blender_Script')[0] + 'Blender_Shader\\' + Shader_Name + '.blend' + '\\NodeTree\\'
         bpy.ops.wm.append(directory=Blender_Path, filename=Shader_Group_Name, link=False)
         # 全局材质更新Shader
         shader_node = bpy.data.node_groups[Shader_Name]
@@ -658,6 +804,7 @@ class SNA_OT_My_Generic_Operator_1476F(bpy.types.Operator):
                 #print(f"贴图 [{img.name}] 已直接设置为: sRGB")
         print('--------完成--------')
         self.report({'INFO'}, message='更新完毕！' + self.sna_mat_name)
+        print('更新完毕！' + self.sna_mat_name)
         return {"FINISHED"}
 
     def invoke(self, context, event):
@@ -708,7 +855,7 @@ def sna_func_64AD7(layout_function, ):
         row_0DB10.alignment = 'Right'.upper()
         row_0DB10.operator_context = "INVOKE_DEFAULT" if True else "EXEC_DEFAULT"
         row_0DB10.label(text='共计：' + str(len(ui['sna_mat_list'])), icon_value=0)
-        op = row_0DB10.operator('sn.dummy_button_operator', text='全部同步', icon_value=683, emboss=True, depress=False)
+        op = row_0DB10.operator('sna.my_generic_operator_83c89', text='全部同步', icon_value=683, emboss=True, depress=False)
         for i_4D09F in range(len(ui['sna_mat_list'])-1,-1,-1):
             row_263BE = box_6F844.row(heading='', align=True)
             row_263BE.alert = False
@@ -720,7 +867,18 @@ def sna_func_64AD7(layout_function, ):
             row_263BE.scale_y = 1.0
             row_263BE.alignment = 'Expand'.upper()
             row_263BE.operator_context = "INVOKE_DEFAULT" if True else "EXEC_DEFAULT"
-            row_263BE.label(text=ui['sna_mat_list'][i_4D09F][0], icon_value=643)
+            row_18F3F = row_263BE.row(heading='', align=False)
+            row_18F3F.alert = False
+            row_18F3F.enabled = True
+            row_18F3F.active = True
+            row_18F3F.use_property_split = False
+            row_18F3F.use_property_decorate = False
+            row_18F3F.scale_x = 1.0
+            row_18F3F.scale_y = 1.0
+            row_18F3F.alignment = 'Expand'.upper()
+            row_18F3F.operator_context = "INVOKE_DEFAULT" if True else "EXEC_DEFAULT"
+            op = row_18F3F.operator('sn.dummy_button_operator', text='', icon_value=150, emboss=True, depress=False)
+            row_18F3F.label(text=ui['sna_mat_list'][i_4D09F][0], icon_value=0)
             row_EDA4B = row_263BE.row(heading='', align=True)
             row_EDA4B.alert = False
             row_EDA4B.enabled = True
@@ -746,16 +904,49 @@ def sna_func_64AD7(layout_function, ):
             op.sna_mat_name = ui['sna_mat_list'][i_4D09F][0]
 
 
+class SNA_OT_My_Generic_Operator_83C89(bpy.types.Operator):
+    bl_idname = "sna.my_generic_operator_83c89"
+    bl_label = "批量同步"
+    bl_description = ""
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(cls, context):
+        if bpy.app.version >= (3, 0, 0) and True:
+            cls.poll_message_set('')
+        return not False
+
+    def execute(self, context):
+        for i_8A478 in range(len(ui['sna_mat_list'])):
+            if ui['sna_mat_list'][i_8A478][1]:
+                bpy.ops.sna.my_generic_operator_1476f(sna_mat_name=ui['sna_mat_list'][i_8A478][0])
+        return {"FINISHED"}
+
+    def invoke(self, context, event):
+        return self.execute(context)
+
+
+class SNA_AddonPreferences_B7AAA(bpy.types.AddonPreferences):
+    bl_idname = __package__
+    sna_unity_project_path: bpy.props.StringProperty(name='unity_project_path', description='', options={'HIDDEN'}, default='Unity项目路径', subtype='DIR_PATH', maxlen=0, update=sna_update_sna_unity_project_path_8C9F0)
+
+    def draw(self, context):
+        if not (True):
+            layout = self.layout 
+
+
 def register():
     global _icons
     _icons = bpy.utils.previews.new()
-    bpy.types.Scene.sna_unity_project_path = bpy.props.StringProperty(name='unity_project_path', description='', default='G:\V2D4\qukuikui_DM42.Beyond_Beyond_v2d4_project\Assets\Beyond\Arts\Environment\SceneAssets', subtype='DIR_PATH', maxlen=0)
-    bpy.utils.register_class(SNA_PT_unity_mat_sync_4291D)
+    bpy.types.Scene.sna_mode_switch = bpy.props.EnumProperty(name='mode_switch', description='', items=[('Prefab', 'Prefab', '', 0, 0), ('材质', '材质', '', 0, 1)])
+    bpy.utils.register_class(SNA_PT_unity_mat_sync_EA1A4)
     bpy.utils.register_class(SNA_OT_My_Generic_Operator_Ce102)
     bpy.app.handlers.save_post.append(save_post_handler_C9A3C)
     bpy.app.handlers.depsgraph_update_post.append(depsgraph_update_post_handler_A2FBA)
+    bpy.utils.register_class(SNA_AddonPreferences_B7AAA)
     bpy.utils.register_class(SNA_OT_My_Generic_Operator_9C92A)
     bpy.utils.register_class(SNA_OT_My_Generic_Operator_1476F)
+    bpy.utils.register_class(SNA_OT_My_Generic_Operator_83C89)
 
 
 def unregister():
@@ -766,10 +957,12 @@ def unregister():
     for km, kmi in addon_keymaps.values():
         km.keymap_items.remove(kmi)
     addon_keymaps.clear()
-    del bpy.types.Scene.sna_unity_project_path
-    bpy.utils.unregister_class(SNA_PT_unity_mat_sync_4291D)
+    del bpy.types.Scene.sna_mode_switch
+    bpy.utils.unregister_class(SNA_PT_unity_mat_sync_EA1A4)
     bpy.utils.unregister_class(SNA_OT_My_Generic_Operator_Ce102)
     bpy.app.handlers.save_post.remove(save_post_handler_C9A3C)
     bpy.app.handlers.depsgraph_update_post.remove(depsgraph_update_post_handler_A2FBA)
+    bpy.utils.unregister_class(SNA_AddonPreferences_B7AAA)
     bpy.utils.unregister_class(SNA_OT_My_Generic_Operator_9C92A)
     bpy.utils.unregister_class(SNA_OT_My_Generic_Operator_1476F)
+    bpy.utils.unregister_class(SNA_OT_My_Generic_Operator_83C89)
