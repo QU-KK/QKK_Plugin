@@ -44,9 +44,9 @@ def sna_update_sna_unity_project_path_8C9F0(self, context):
     bpy.ops.wm.save_userpref()
 
 
-class SNA_PT_unity_mat_sync_EA1A4(bpy.types.Panel):
+class SNA_PT_unity_mat_sync_89176(bpy.types.Panel):
     bl_label = '材质同步'
-    bl_idname = 'SNA_PT_unity_mat_sync_EA1A4'
+    bl_idname = 'SNA_PT_unity_mat_sync_89176'
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
     bl_context = ''
@@ -531,19 +531,19 @@ class SNA_OT_My_Generic_Operator_1476F(bpy.types.Operator):
             ("_MaskRTilingScale", "混合_Mask R Tiling Scale"),
             ("_MaskRUVSet", "混合_Mask R UV通道"),
             ("_MaskAlbedoR", "混合_Mask R Color"),
-            ("", "混合_Mask R 透明"),
+            ("_MaskAlbedoR[3]", "混合_Mask R 透明"),
             ("_MaskRScale", "混合_Mask R Scale"),
             ("_MaskROffset", "混合_Mask R Offset"),
             ("_MaskRoghnessR", "混合_Mask R Roughness"),
             ("_MaskMetallicR", "混合_Mask R Metallic"),
             ("_MaskAlbedoG", "混合_Mask G Color"),
-            ("", "混合_Mask G 透明"),
+            ("_MaskAlbedoG[3]", "混合_Mask G 透明"),
             ("_MaskGScale", "混合_Mask G Scale"),
             ("_MaskGOffset", "混合_Mask G Offset"),
             ("_MaskRoghnessG", "混合_Mask G Roughness"),
             ("_MaskMetallicG", "混合_Mask G Metallic"),
             ("_MaskAlbedoB", "混合_Mask B Color"),
-            ("", "混合_Mask B 透明"),
+            ("_MaskAlbedoB[3]", "混合_Mask B 透明"),
             ("_MaskBScale", "混合_Mask B Scale"),
             ("_MaskBOffset", "混合_Mask B Offset"),
             ("_MaskRoghnessB", "混合_Mask B Roughness"),
@@ -572,8 +572,8 @@ class SNA_OT_My_Generic_Operator_1476F(bpy.types.Operator):
             "自发光_开/关": ["关闭", "开启"],
             "透贴_开/关": ["关闭", "开启"],
             "本体法线_开/关": ["关闭", "开启"],
-            "细节_混合模式": ["Normal_Roughness_AO"],
-            "细节_蒙版通道": ["AllPass", "DetaimMap A"],
+            "细节_混合模式": ['',"Normal_Roughness_AO"],
+            "细节_蒙版通道": ["AllPass", "DetaimMao A"],
             "混合_三通道Mask贴图 - 仅PC": ["Off"],
             "自发光_通道": ["Emissive Map", "Base Color A", "Normal Map B", "Normal Map A"],
             "自发光_单/四通道": ["Channel R", "Channel RGBA"],
@@ -659,6 +659,16 @@ class SNA_OT_My_Generic_Operator_1476F(bpy.types.Operator):
             p[k + ".offset"] = xy(offset)
             p[k + ".uvset"] = parse_number(uv) if uv != "" else ""
             tex_keys.add(k)
+        for color_key, alpha_key in (
+            ("_MaskAlbedoR", "_MaskAlbedoR[3]"),
+            ("_MaskAlbedoG", "_MaskAlbedoG[3]"),
+            ("_MaskAlbedoB", "_MaskAlbedoB[3]"),
+        ):
+            c = p.get(color_key)
+            if isinstance(c, (tuple, list)) and len(c) == 4:
+                p[alpha_key] = c[3]
+            else:
+                p[alpha_key] = None
         list_val = []
         list_guid = []
         for k, label in DISP:
@@ -748,13 +758,35 @@ class SNA_OT_My_Generic_Operator_1476F(bpy.types.Operator):
                 if inp_name not in node.inputs:
                     not_found_list.append(inp_name)
                     continue
+
+                def _srgb_to_linear(value: float) -> float:
+                    value = max(0.0, min(1.0, float(value)))
+                    if value <= 0.04045:
+                        return value / 12.92
+                    return ((value + 0.055) / 1.055) ** 2.4
+
+                def _convert_color_tuple_to_linear(rgba_tuple: tuple, target_len: int) -> tuple:
+                    # 颜色通道转换（RGB 转线性，Alpha 保持线性/不走伽马曲线）
+                    rgb = [_srgb_to_linear(c) for c in rgba_tuple[:3]]
+                    rest = [float(c) for c in rgba_tuple[3:]]
+                    combined = rgb + rest
+                    if len(combined) > target_len:
+                        return tuple(combined[:target_len])
+                    if len(combined) < target_len:
+                        # 颜色 socket 若补齐第 4 位 Alpha，通常补 1.0 比 0.0 更安全（全透明会导致材质看不见）
+                        fill = [1.0 if idx == 3 else 0.0 for idx in range(len(combined), target_len)]
+                        return tuple(combined + fill)
+                    return tuple(combined)
                 sock = node.inputs[inp_name]
                 if isinstance(inp_val, tuple) and hasattr(sock, "default_value") and hasattr(sock.default_value, "__len__"):
                     target_len = len(sock.default_value)
-                    if len(inp_val) > target_len:
-                        inp_val = inp_val[:target_len]
-                    elif len(inp_val) < target_len:
-                        inp_val = tuple(list(inp_val) + [0.0] * (target_len - len(inp_val)))
+                    if getattr(sock, "type", None) == "RGBA" or getattr(sock, "bl_idname", "") == "NodeSocketColor":
+                        inp_val = _convert_color_tuple_to_linear(inp_val, target_len)
+                    else:
+                        if len(inp_val) > target_len:
+                            inp_val = inp_val[:target_len]
+                        elif len(inp_val) < target_len:
+                            inp_val = tuple(list(inp_val) + [0.0] * (target_len - len(inp_val)))
                 try:
                     sock.default_value = inp_val
                     success_list.append((inp_name, inp_val))
@@ -939,7 +971,7 @@ def register():
     global _icons
     _icons = bpy.utils.previews.new()
     bpy.types.Scene.sna_mode_switch = bpy.props.EnumProperty(name='mode_switch', description='', items=[('Prefab', 'Prefab', '', 0, 0), ('材质', '材质', '', 0, 1)])
-    bpy.utils.register_class(SNA_PT_unity_mat_sync_EA1A4)
+    bpy.utils.register_class(SNA_PT_unity_mat_sync_89176)
     bpy.utils.register_class(SNA_OT_My_Generic_Operator_Ce102)
     bpy.app.handlers.save_post.append(save_post_handler_C9A3C)
     bpy.app.handlers.depsgraph_update_post.append(depsgraph_update_post_handler_A2FBA)
@@ -958,7 +990,7 @@ def unregister():
         km.keymap_items.remove(kmi)
     addon_keymaps.clear()
     del bpy.types.Scene.sna_mode_switch
-    bpy.utils.unregister_class(SNA_PT_unity_mat_sync_EA1A4)
+    bpy.utils.unregister_class(SNA_PT_unity_mat_sync_89176)
     bpy.utils.unregister_class(SNA_OT_My_Generic_Operator_Ce102)
     bpy.app.handlers.save_post.remove(save_post_handler_C9A3C)
     bpy.app.handlers.depsgraph_update_post.remove(depsgraph_update_post_handler_A2FBA)
