@@ -573,7 +573,7 @@ class SNA_OT_My_Generic_Operator_1476F(bpy.types.Operator):
             "透贴_开/关": ["关闭", "开启"],
             "本体法线_开/关": ["关闭", "开启"],
             "细节_混合模式": ["Normal_Roughness_AO"],
-            "细节_蒙版通道": ["AllPass", "DetaimMao A"],
+            "细节_蒙版通道": ["AllPass", "DetaimMap A"],
             "混合_三通道Mask贴图 - 仅PC": ["Off"],
             "自发光_通道": ["Emissive Map", "Base Color A", "Normal Map B", "Normal Map A"],
             "自发光_单/四通道": ["Channel R", "Channel RGBA"],
