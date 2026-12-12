@@ -32,9 +32,9 @@ import os
 
 addon_keymaps = {}
 _icons = None
-class SNA_PT_FBX_0F476(bpy.types.Panel):
+class SNA_PT_FBX_A9927(bpy.types.Panel):
     bl_label = '导入美仓FBX'
-    bl_idname = 'SNA_PT_FBX_0F476'
+    bl_idname = 'SNA_PT_FBX_A9927'
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
     bl_context = ''
@@ -121,12 +121,17 @@ class SNA_OT_Import_Art_Fbx_D209F(bpy.types.Operator):
         P4USER = bpy.context.preferences.addons[__package__].preferences.sna_p4v_name
         P4CLIENT = bpy.context.preferences.addons[__package__].preferences.sna_p4v_workspace
         P4V_Depot_Path = bpy.context.preferences.addons[__package__].preferences.sna_p4v_depot_path
-        Ass_Name = None
+        Report = None
         import subprocess
+        print('')
+        print('----开始导入美仓文件----')
+        Report = ''
         # Mod名称
         #Mod_Name = 'S_prop_base02_signal+1_001_01'
         # 资产文件夹名称
         Folder_Name = Mod_Name.replace('S_', '').replace('P_', '').replace('_1_', '+1_').replace('_lod0', '').replace('_lod1', '').replace('_lod2', '').replace('_lod3', '').replace('_lod4', '')
+        # 空物体名称
+        Empty_Nmae = 'S_'+ Folder_Name
         # 文件名
         Ass_Name = 'S_'+Folder_Name+'.fbx'
         Data = Folder_Name.split('_')
@@ -142,7 +147,10 @@ class SNA_OT_Import_Art_Fbx_D209F(bpy.types.Operator):
         # P4USER = "qukuikui"
         # P4CLIENT = "qukuikui_DM42.Beyond_RM42.Beyond"
         # P4V_Depot_Path = "//RM42.Beyond"
-        DEPOT_PATH = P4V_Depot_Path + "/Art/3D/Environment/" +  Scene_Name +'/'+ Type_Name +'/'+ Folder_Name +'/Models/'+ Ass_Name
+        Class = '/Environment/'
+        if Data[0] in ['imod','anm','iprop']:
+            Class = '/Gameplay/Interactive/'
+        DEPOT_PATH = P4V_Depot_Path + '/Art/3D'+ Class +  Scene_Name +'/'+ Type_Name +'/'+ Folder_Name +'/Models/'+ Ass_Name
         env = os.environ.copy()
         env.update({
             "P4PORT": P4PORT,
@@ -172,8 +180,10 @@ class SNA_OT_Import_Art_Fbx_D209F(bpy.types.Operator):
             )
             if result.returncode != 0:
                 if any(error in lower_output for error in connection_errors):
+                    Report = "P4V未连接"
                     print("P4V未连接")
                 else:
+                    Report = "更新失败"
                     print("更新失败")
                     print(output)
             else:
@@ -216,8 +226,10 @@ class SNA_OT_Import_Art_Fbx_D209F(bpy.types.Operator):
                 )
                 filepath = (where_result.stdout or "").strip()
                 if where_result.returncode != 0 or not filepath:
+                    Report = "无法获取 FBX 本地路径"
                     print("无法获取 FBX 本地路径")
                 elif not os.path.isfile(filepath):
+                    Report = "本地FBX文件不存在"
                     print(f"本地文件不存在：{filepath}")
                 else:
                     # 导入 FBX
@@ -226,10 +238,58 @@ class SNA_OT_Import_Art_Fbx_D209F(bpy.types.Operator):
                         mtl_name_collision_mode="REFERENCE_EXISTING",
                         use_anim=False,
                     )
+                    Report = "FBX导入成功"
                     print(f"FBX导入成功：{filepath}")
         except Exception as error:
+            Report = "P4V未连接或导入失败"
             print(f"P4V未连接或导入失败：{error}")
-        self.report({'INFO'}, message='导入成功：' + Ass_Name)
+        # 规范化数据
+        # 显示
+        obj = bpy.data.objects.get(Empty_Nmae)
+        if obj:
+            targets = [obj] + list(obj.children_recursive)
+            for obj in targets:
+                obj.hide_viewport = False
+                obj.hide_set(False)
+            # 清除层级
+            bpy.ops.object.parent_clear(type='CLEAR_KEEP_TRANSFORM')
+            Empty_list = []
+            for obj in targets:
+                if obj.type == 'EMPTY':
+                    Empty_list.append(obj)
+            for obj in Empty_list:
+                if obj.type == 'EMPTY':
+                    bpy.data.objects.remove(object=obj, do_unlink=True, do_id_user=True, do_ui_user=True)
+            # 获取当前所有选中的网格对象
+            selected_objects = [obj for obj in bpy.context.selected_objects if obj.type == 'MESH']
+            # UV处理
+            for obj in selected_objects:
+                # 设置默认激活UV
+                if len(obj.data.uv_layers) > 0:
+                    obj.data.uv_layers.active_index = 0
+                    obj.data.uv_layers.active_render_index = 0
+                # 设置UV名称
+                for index, uv_layer in enumerate(obj.data.uv_layers):
+                    new_name = f"{index + 1}U"
+                    uv_layer.name = new_name
+            # 冻结旋转 缩放
+            bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+            # 清理路径丢失的图像
+            deleted_count = 0
+            for img in list(bpy.data.images):
+                # 仅处理来源为外部文件的图像（排除渲染结果、查看器图像等）
+                if img.source == 'FILE':
+                    # 如果图像已经打包到 .blend 文件中，说明它没有丢失
+                    if img.packed_file:
+                        continue
+                    # 将 Blender 的相对路径转换为操作系统的绝对路径
+                    abs_path = bpy.path.abspath(img.filepath)
+                    # 如果路径为空，或者文件在硬盘上不存在，则删除该图像数据
+                    if not img.filepath or not os.path.exists(abs_path):
+                        bpy.data.images.remove(img)
+        print('----完毕----')
+        print('')
+        self.report({'INFO'}, message=Report)
         return {"FINISHED"}
 
     def invoke(self, context, event):
@@ -254,7 +314,7 @@ def register():
     global _icons
     _icons = bpy.utils.previews.new()
     bpy.types.Scene.sna_p4v_settings = bpy.props.BoolProperty(name='p4v_settings', description='', default=False)
-    bpy.utils.register_class(SNA_PT_FBX_0F476)
+    bpy.utils.register_class(SNA_PT_FBX_A9927)
     bpy.utils.register_class(SNA_AddonPreferences_026DE)
     bpy.utils.register_class(SNA_OT_Import_Art_Fbx_D209F)
 
@@ -268,6 +328,6 @@ def unregister():
         km.keymap_items.remove(kmi)
     addon_keymaps.clear()
     del bpy.types.Scene.sna_p4v_settings
-    bpy.utils.unregister_class(SNA_PT_FBX_0F476)
+    bpy.utils.unregister_class(SNA_PT_FBX_A9927)
     bpy.utils.unregister_class(SNA_AddonPreferences_026DE)
     bpy.utils.unregister_class(SNA_OT_Import_Art_Fbx_D209F)
